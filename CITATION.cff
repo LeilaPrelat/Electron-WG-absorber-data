@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Waveguide-mediated enhancement of free-electron coupling to nanoscale absorbers: code and data"
+type: software
+authors:
+  - family-names: Prelat
+    given-names: L.
+    affiliation: "ICFO - Institut de Ciencies Fotoniques, The Barcelona Institute of Science and Technology"
+  - family-names: García de Abajo
+    given-names: F. J.
+    affiliation: "ICFO - Institut de Ciencies Fotoniques, The Barcelona Institute of Science and Technology"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Waveguide-Mediated Enhancement of Free-Electron Coupling to Nanoscale Absorbers"
+  authors:
+    - family-names: Prelat
+      given-names: L.
+    - family-names: García de Abajo
+      given-names: F. J.
+  journal: "Physical Review Letters"
+  year: 2026
+  doi: 10.1103/33xl-th1z

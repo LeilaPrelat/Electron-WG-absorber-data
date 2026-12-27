@@ -1,0 +1,1023 @@
+\documentclass[prl,aps,twocolumn,superscriptaddress,nofootinbib,longbibliography,notitlepage]{revtex4-1}
+
+%--- common packages --------------------------------------
+\usepackage{amsmath}  \usepackage{amssymb}  \usepackage{amsfonts}
+\usepackage{mathrsfs}  \usepackage{mathtools} \usepackage{bm}  \usepackage{bbm}   \usepackage{braket}  \usepackage{color}  \usepackage{comment}  \usepackage{dcolumn}  \usepackage{enumerate}  \usepackage{epsfig}  \usepackage{gensymb}  \usepackage{graphicx}  \usepackage{indentfirst}  \usepackage{lmodern}   \usepackage{psfrag}  \usepackage{pst-all}  \usepackage{soul}    \usepackage{xcolor} 
+\usepackage{bbold}  \usepackage{float}  \usepackage{cancel}  \usepackage{verbatim}  \usepackage{float}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue,hyperindex,driverfallback=dvipdfm]{hyperref}
+\usepackage[T1]{fontenc}
+
+% --- definitions: math/physical constants/symbols --------
+\def\ii{{\rm i}}  \def\ee{e}
+\def\me{m_e}  \def\kB{{k_{\rm B}}}
+\def\Ree{{\rm Re}}  \def\Imm{{\rm Im}}
+% --- definitions: spatial/momentum vectors, etc. ---------
+\def\Ab{{\bf A}}  \def\ab{{\bf a}}  \def\Bb{{\bf B}}  \def\bb{{\bf b}}  \def\Eb{{\bf E}}  \def\eb{{\bf e}}  \def\Fb{{\bf F}}  \def\fb{{\bf f}}  \def\Gb{{\bf G}}  \def\gb{{\bf g}}  \def\Hb{{\bf H}}  \def\hb{{\bf h}}  \def\Jb{{\bf J}}  \def\jb{{\bf j}}  \def\Kb{{\bf K}}  \def\kb{{\bf k}}  \def\Mb{{\bf M}}  \def\mb{{\bf m}}  \def\Pb{{\bf P}}  \def\pb{{\bf p}}  \def\Qb{{\bf Q}}  \def\qb{{\bf q}}  \def\Rb{{\bf R}}  \def\rb{{\bf r}}  \def\Sb{{\bf S}}  \def\ub{{\bf u}}  \def\vb{{\bf v}} %--- bold vectors
+\def\xx{\hat{\bf x}}  \def\yy{\hat{\bf y}}  \def\zz{\hat{\bf z}}  \def\nn{\hat{\bf n}}  \def\rr{\hat{\bf r}}  \def\nn{\hat{\bf n}}  \def\eh{\hat{\bf e}}  \def\RR{\hat{\bf R}}  \def\ff{\hat{\bf \varphi}}
+\def\kpar{k_\parallel}  \def\kparb{{\bf k}_\parallel} %--- unit vectors    
+% --- definitions: common physics variables ---------------
+\def\rp{r_{p}}  \def\rs{r_{s}} %--- Fresnel's coefficients
+\def\EF{{E_{F}}}  \def\vF{v_{F}}  \def\kF{{k_{F}}} %--- Fermi energy, etc.
+\def\lamp{\lambda_{p}}  \def\Lp{L_{p}}  \def\kp{k_{p}}  \def\wp{\omega_{p}}  \def\wbulk{\omega_{\rm bulk}}
+\def\epsilonh{\epsilon_{h}}  \def\epsilonm{\epsilon_{m}}  \def\epsilonbar{\bar{\epsilon}}
+% --- definitions: editing --------------------------------
+\def\blue{\color{blue}}  \def\red{\color{red}}  \def\green{\color{green!50!black}}  \def\xxx{{\color{red} xxx\,}}
+% --- definitions: specific for this paper ----------------
+
+\begin{document}
+% --- title, affiliations ---------------------------------
+\title{Waveguide-Mediated Enhancement of Free-Electron Coupling to Nanoscale Absorbers}
+
+\author{Leila~Prelat}
+\affiliation{ICFO-Institut de Ciencies Fotoniques, The Barcelona Institute of Science and Technology, 08860 Castelldefels (Barcelona), Spain}
+\author{F.~Javier~Garc\'{\i}a~de~Abajo}
+\email{javier.garciadeabajo@nanophotonics.es}
+\affiliation{ICFO-Institut de Ciencies Fotoniques, The Barcelona Institute of Science and Technology, 08860 Castelldefels (Barcelona), Spain}
+\affiliation{ICREA-Instituci\'o Catalana de Recerca i Estudis Avan\c{c}ats, Passeig Llu\'{\i}s Companys 23, 08010 Barcelona, Spain}
+
+\date{\today}
+% --- abstract --------------------------------------------
+\begin{abstract}
+Free electrons generate highly localized optical near fields, but their direct coupling to narrow resonances in nanoscale absorbers is inefficient because the interaction is short-range and broadband. We theoretically show that a dielectric waveguide can overcome this limitation by converting the electron field into a spatially confined, spectrally narrow guided wave packet that in turn excites a nanoscale absorber. The electron--waveguide interaction is controlled and enhanced by weakly bending the electron trajectory using electrostatic gating. When a small absorbing particle is placed near the waveguide, we find that the guided excitation increases the number of absorbed photons by up to $\sim10^3$ relative to direct electron coupling, enabling a mean absorbed photon number of order unity per incident electron. These results establish guided nanostructures as efficient intermediaries for transferring free-electron energy to nanoscale optical absorbers.
+\end{abstract}
+
+\maketitle
+
+Free electrons constitute deeply subwavelength, broadband sources of electromagnetic near fields \cite{paper149,CKY2023}, allowing us to access localized excitations with large optical momenta or symmetries that render them inaccessible to far-field illumination \cite{DMP2022,AFD2021,LTA2013_2}. Modern instrumentation can focus electron beams to sub-\AA ngstr\"om dimensions \cite{BDK2002,NCD2004,MKM2008,KLD2014,proc058}, rendering them powerful probes of nanoscale optical modes in structured photonic environments, including guided and propagating excitations \cite{KAD2021,BBV2016,CVG2013,paper180,paper430,paper123,FHA2022,AHF2025}.
+
+Despite these advantages, a central challenge remains: converting the localized electron field into an efficient drive for nanoscale absorbers such as atoms, molecules, and nanoparticles. Unfortunately, direct electron coupling to a localized excitation typically occurs with only a small probability per incident electron \cite{paper433}. An important limiting factor is spectral mismatch, as a swift electron supplies a broad continuum, whereas a small resonant absorber extracts energy efficiently only over a narrow bandwidth. An intermediate photonic system can therefore enhance
+electron-driven excitation of a localized absorber if it is able to collect the broadband near field supplied by the electron, guide it away from the electron trajectory, and spectrally reshape it before delivery to the absorber.
+
+Guided optical modes provide precisely these ingredients, as dielectric and plasmonic waveguides combine long-range propagation with subwavelength confinement \cite{TGA2003,OSG2008,MCL2021}, while their dispersion and evanescent field profiles determine their interaction with nearby objects, including free electrons \cite{SL1983,paper433}. High-index waveguides (e.g., silicon) are particularly relevant because they offer low-loss routing, strong modal confinement, and integrated control of optical fields \cite{BC2018,SBC2024}. More broadly, guided photonic and plasmonic structures can be used to deliver optical excitation to plasmonic hotspots, waveguide-coupled nanoresonators, and quantum-emitter platforms \cite{FWH2009,RAO2025,ESG2016,CXY2013,BAK2012,GCD2025}. These developments motivate the use of waveguides as functional intermediaries between free electrons and narrow resonant absorbers.
+
+A useful control parameter is the electron trajectory. For a straight-line beam, the waveguide response is determined by the electron kinetic energy and impact parameter \cite{paper433,paper432}, while diffraction limits the distance over which a tightly focused electron can remain at a fixed nanometric separation from the waveguide \cite{E2005}. Electrostatic control of grazing electron trajectories has recently been shown to enable strong excitation of guided modes by tuning the minimum electron--waveguide separation \cite{PAV2026,paper455}. In Ref.~\cite{paper433}, it was also noted that waveguide excitation generated by an electron could subsequently be coupled to a localized optical mode. Here, we build on these results to address quantitatively the ensuing energy-transfer problem: the grazing encounter launches a guided wave packet of finite spectral width, which propagates away from the electron and drives a spatially separated narrowband absorber.
+
+In this Letter, we quantify the complete electron-waveguide-absorber transfer process and show that a one-dimensional dielectric waveguide can mediate a large enhancement of free-electron coupling to a spatially separated small optical absorber. In the illustrative configuration studied here [Fig.~\ref{Fig1}(a)], a grazing electron with incidence angle $\theta$ passes near a gated cylindrical waveguide, biased at a voltage $-V_0$ relative to a grounded planar gate to control the minimum electron--waveguide distance $b$. The electron launches a guided wave packet, which the waveguide transports to a nearby particle. The latter absorbs energy according to the spectral overlap between its dipolar resonance and the waveguided field. We first identify the relevant guided mode and derive the induced field, then quantify how velocity and inelastic losses control the field amplitude and linewidth, and finally compare waveguide-mediated absorption to direct bare-electron excitation. Under the conditions considered here, the number of absorbed photons increases by up to a factor of $\sim10^3$ and can reach values of order unity per incident electron.
+
+% --- Figure 1 --------------------------------------------
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Fig1.pdf}
+\caption{Gate-controlled coupling of a bent free electron to a guided mode.
+%
+{(a)}~Scheme of a grazing electron (parallel velocity $v$, incidence angle $\theta$) interacting with a biased cylindrical waveguide (radius $a$, permittivity $\epsilon$), which bends its trajectory and sets a minimum electron-waveguide distance $b$.
+%
+{(b)}~Dispersion of the lowest-order guided TM mode [frequency-dependent wave vector $q_{\rm WG}(\omega)$, green curve] alongside the material and light lines (black) and the electron line (red, for $v/c=0.7$). The intersection between $q_{\rm WG}$ and the electron line (gray dot) defines the dominant excited guided-mode frequency $a\omega_{\rm WG}/c=1.097$.
+%
+{(c)}~Determination of the electron turning point $b$ from the electrostatic potential distribution for a surface-to-surface waveguide--gate separation $d=a$. The right vertical axis shows the corresponding incidence angle for $v/c=0.7$ and $V_0=0.41~$V.
+%
+{(d)}~Frequency-domain induced electric field intensity $|\Eb^{\rm ind}(\rb_{\rm obs},\omega)|^2$ (solid-blue curve, normalized using $a\omega_{\rm WG}$) and Lorentzian fit (dashed-black curve) at the waveguide-surface observation point $\rb_{\rm obs}=(a^+,0,z_{\rm obs})$, with $z_{\rm obs}/a=10$ (the turning point is at $z=0$), under the conditions of (c) for $\theta=1.493$ mrad [gray dot in (c)] and $\epsilon=12.25+10^{-5}\ii$.
+%
+{(e)}~Radial component of the envelope $|\mathcal{E}_R|$ associated with the corresponding time-domain field amplitude. We set $a=200$~nm.}
+\label{Fig1}
+\end{figure}
+
+% ---------------------------------------------------------
+We begin with the analysis of electron--waveguide coupling, which sets the spectrum that later drives the absorber. The electron follows a weakly bent grazing trajectory in the $x-z$ plane given by $\rb_e(t)\approx x_e(t)\,\xx+vt\zz$, with $|\dot{x}_e(t)|\ll v$ [Fig.~\ref{Fig1}(a)]. The electron-induced field can be written as $\Eb^{\rm ind}(\rb,\omega)=(\ii/\omega)\int d^3\rb'\,\mathcal{G}^{\rm ind}(\rb,\rb',\omega)\cdot\jb(\rb',\omega)$, where $\mathcal{G}^{\rm ind}(\rb,\rb',\omega)$ is the induced part of the electromagnetic Green tensor and $\jb(\rb,\omega)$ is the associated electron current distribution \cite{paper149}. To leading order in $|\dot x_e|/v$, the current $\jb(\rb,\omega)=-e\,\delta[x-x_e(z/v)]\delta(y)\,\ee^{\ii \omega z/v}\zz $ (with $e$ denoting the elementary charge), is longitudinal, and the induced field reduces to
+\begin{align}
+\label{eq_Eelectron_aux_e_encounter3}
+\Eb^{\rm ind}(\rb,\omega) &=-\dfrac{\ii ev}{\omega}\int\frac{dq}{2\pi} \,\ee^{\ii qz} \int dt\;\ee^{\ii (\omega-qv)t} \nonumber \\
+& \times \mathcal{G}^{\rm ind}_{\rm 2D}\big(\Rb,[x_e(t),0],q,\omega\big)\cdot\zz,
+\end{align}
+where $\mathcal{G}^{\rm ind}_{\rm 2D}(\Rb,\Rb',q,\omega)=\int dz\;\ee^{-\ii q(z-z')}\;\mathcal{G}^{\rm ind}(\rb,\rb',\omega)$, with $\Rb=(x,y)$, is the momentum-resolved two-dimensional Green tensor (Secs.~S2 and S3 in the Supplemental Material (SM) \cite{EPAPSWGatom}). We include the effect of the gate on the electron trajectory, but neglect its influence on the optical response of the waveguide. For an idealized parallel trajectory ($x_e$ independent of $t$), the time integral imposes the phase-matching condition  $\omega=qv$ as a result of translational invariance (Secs.~S1 and S2 in the SM \cite{EPAPSWGatom}). In contrast, bending relaxes this sharp selection rule, as the varying distance to the waveguide mixes longitudinal momentum components $q$ (along the waveguide direction), such that the electron launches a finite-bandwidth guided wave packet.
+
+We integrate Eq.~(\ref{eq_Eelectron_aux_e_encounter3}) numerically by approximating the Green tensor using the spectral pole associated with the guided mode (Sec.~S4 in the SM \cite{EPAPSWGatom}), and introducing the bent electron trajectory determined by the potential landscape of the gated configuration in Fig.~\ref{Fig1}(a) (Sec.~S6 in the SM \cite{EPAPSWGatom}). This trajectory features a turning point $b$ that depends on bias voltage $V_0$ and incidence angle $\theta$ [see Fig.~\ref{Fig1}(c)]. These parameters control the electron--waveguide coupling. The dynamical image interaction between the electron and the waveguide produces an attractive force that increases the interaction time, but introduces only moderate quantitative corrections (Sec.~S5 in the SM \cite{EPAPSWGatom}), so we ignore it in what follows to obtain results that are independent of the absolute waveguide radius within our scale-invariant model.
+
+In general, the off-axis electron excites several azimuthal orders $m$ (Sec. S2 in the SM \cite{EPAPSWGatom}). Here, we focus on the lowest transverse-magnetic (TM) guided band with $m=0$ symmetry (green curve in Fig. 1(b); see Sec. S4 in the SM \cite{EPAPSWGatom}), with complex wave vector $q_{\rm WG}(\omega)$. For this azimuthal order, the azimuthal field component vanishes, while the radial and $z$ field components are independent
+of the azimuthal angle. At $\omega=\omega_{\rm WG}$, the combined contribution of the $m\neq0$ components at the observation point of Fig. 1(d) is negligible relative to the $m=0$ contribution (Sec.~S3\,A and Fig.~S2 in the SM \cite{EPAPSWGatom}). Upon numerical solution of Eq.~(\ref{eq_Eelectron_aux_e_encounter3}), the frequency-domain induced field intensity $|\Eb^{\rm ind}(\rb_{\rm obs},\omega)|^2$ [Fig.~\ref{Fig1}(d), evaluated at a surface point $\rb_{\rm obs}=(a,0,z_{\rm obs})$ specified in the caption] is found to be peaked at a frequency $\omega_{\rm WG}$, which is approximately determined by the phase-matching condition $\omega_{\rm WG}=v\Ree\{q_{\rm WG}(\omega_{\rm WG})\}$ [gray dot in Fig.~\ref{Fig1}(b)]. The spectrum of the resulting guided field then exhibits a resonant response, narrowly distributed around $\omega_{\rm WG}$. This behavior is expected from the dominant pole contribution associated with the guided mode, indicating that the electron efficiently excites a spectrally narrow wave packet centered at the phase-matching frequency.
+
+Near the resonance frequency, $|\Eb^{\rm ind}(\rb,\omega)|^2$ can be well approximated by a Lorentzian spectral line shape [dashed curve in Fig.~\ref{Fig1}(d)],
+\begin{align}
+\label{eq_lorentzian}
+|\Eb^{\rm ind}(\rb,\omega)|^2\approx\mathcal{A}(\rb)\; \dfrac{\gamma_{f}/2}{(\omega-\omega_{\rm WG})^2+(\gamma_f/2)^2},
+\end{align}
+where $\pi\mathcal{A}(\rb)$ is approximately equal to the spectrally integrated field intensity. The finite interaction time produces a spectral broadening that is well reproduced by this empirical Lorentzian profile. We find that this expression consistently matches our numerical results over a wide range of system parameters. The fitted linewidth [$\gamma_f/\omega_{\rm WG}=4.88\times10^{-4}$ in Fig.~\ref{Fig1}(d)] receives contributions from inelastic absorption in the waveguide material (silicon), combined with the frequency uncertainty associated with the finite time spent by the electron in the evanescent near field of the waveguide mode. However, because silicon has low optical losses in the near-infrared range, ${\rm Im}\{q_{\rm WG}a\}$ is several orders of magnitude smaller than unity, and thus, $\gamma_f$ is dominated by trajectory bending, while inelastic attenuation plays a minor role (see below).
+
+Given the spectrally narrow distribution of the electron-induced field, it is pertinent to factor out a rapidly oscillating carrier at frequency $\omega_{\rm WG}$, such that we can write $\Eb(\rb,t)=2{\rm Re}\big\{\ee^{-\ii\omega_{\rm WG} t}\,\vec{\mathcal{E}}(\rb,t)\}$, where $\vec{\mathcal{E}}(\rb,t)=(2\pi)^{-1}\int_{-\omega_{\rm WG}}^\infty  d\Omega\;\ee^{-\ii\Omega t}\;\Eb^{\rm ind}(\rb,\omega_{\rm WG}+\Omega)$ is a slowly varying envelope associated with the positive-frequency field components. The corresponding time-domain signal is therefore a quasi-monochromatic guided wave packet, whose radial field-envelope amplitude $|\mathcal{E}_R(\rb,t)|$ is plotted in Fig.~\ref{Fig1}(e). The narrow spectral profile of Fig.~\ref{Fig1}(d) translates into a temporally extended response with a duration of the order of a few times $1/\gamma_f$.
+
+The dependence of the fitted linewidth $\gamma_f$ and spectral weight $\mathcal{A}(\rb_{\rm obs})$ [see Eq.~(\ref{eq_lorentzian})], evaluated at the same observation point as in Fig.~\ref{Fig1}(d), on electron velocity $v$ and inelastic losses $\Imm\{\epsilon\}$ (which depend on material quality) is analyzed in Fig.~\ref{Fig2}. We fix the bias voltage at $V_0=0.41$~V and maintain a turning point at $b/a=0.1$ by adjusting the incidence angle $\theta$ as a function of electron velocity (Fig.~\ref{Fig2}, upper axes). The resonance frequency $\omega_{\rm WG}$ also depends on velocity [i.e., the slope of the electron line in Fig.~\ref{Fig1}(b)]. From Fig.~\ref{Fig2}, we conclude that the linewidth is smallest at intermediate velocities ($v/c \approx 0.77$), while $ \mathcal{A}$ is maximal at slightly higher velocities ($v/c \approx 0.80$). Understandably, the velocity that minimizes $\gamma_f$ [Fig.~\ref{Fig2}(a)] is not generally the one that maximizes $\mathcal{A}$ [Fig.~\ref{Fig2}(b)]. Material losses also affect the guided-field spectrum: decreasing $\Imm\{\epsilon\}$ reduces damping and yields a stronger, narrower guided response, which saturates at $\Imm\{\epsilon\}\sim10^{-5}$, a value below which material losses are negligible compared to spectral broadening produced by the finite interaction time. In what follows, we operate in this regime of negligible waveguide losses, as silicon exhibits sufficiently low optical losses over a substantial spectral range below its electronic band gap \cite{G2008}.
+
+% --- Figure 2 --------------------------------------------
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Fig2.pdf}
+\caption{Velocity dependence of the guided-field linewidth and spectral weight. We plot the velocity dependence of {(a)} the linewidth $\gamma_f$ and {(b)} the spectral weight $\mathcal{A}$ of the waveguide-mediated field spectrum [Eq.~(\ref{eq_lorentzian})] for different values of $\Imm\{\epsilon\}$ [see legend in (a)]. We use the same parameters as in Fig.~\ref{Fig1}. The upper horizontal axes indicate the incidence angle $\theta$ required to maintain $b/a=0.1$.}
+\label{Fig2}
+\end{figure}
+ 
+% ---------------------------------------------------------
+We now use the guided wave packet as the driving field for a small absorber, which we describe using an isotropic polarizability $\alpha(\omega)=a_p^3\omega_p^2/[\omega_p^2-\omega(\omega+\ii\gamma_p)-(2\ii/3c^3)\,a_p^3\omega_p^2\omega^3]$, characterized by a resonance frequency $\omega_p$, a nonradiative damping rate $\gamma_p$, and an effective size parameter $a_p$. The last term in the denominator accounts for radiative reaction and contributes a radiative damping rate $\gamma_{\rm rad}=(2/3)(\omega_pa_p/c)^3\omega_p$ near resonance. The particle is centered at $\rb_p=(0,a+a_p+b_p,z_{\rm obs})$, with a surface-to-surface separation $b_p$ from the waveguide, outside the plane of the electron trajectory [inset in Fig.~\ref{Fig3}(a)], where direct excitation by the electron is negligible and the $m=0$ guided field is the same as in the plane of the trajectory. We compute the number of photons $N_{\rm WG}$ absorbed by the particle in this configuration as the absorbed energy divided by the central photon energy $\hbar\omega_{\rm WG}$ (Sec.~S7 in the SM \cite{EPAPSWGatom}), which leads to
+\begin{align} \label{eq_Nabs_num} %--
+N_{\rm WG}=&\dfrac{1}{\pi\hbar\omega_{\rm WG}}\int_0^\infty d\omega\,\omega\,\left|\Eb^{\rm ind}(\rb_p,\omega)\right|^2
+\\\nonumber%--
+&\times\Big[\Imm\{\alpha(\omega)\}-\frac{2\omega^3}{3c^3}|\alpha(\omega)|^2\Big].
+\end{align}
+Near resonance ($\omega_p\approx \omega_{\rm WG}$), using Eq.~(\ref{eq_lorentzian}), we can simplify Eq.~(\ref{eq_Nabs_num}) to
+\begin{align} \label{eq_Nabs_ana} %--
+N_{\rm WG}\approx\frac{a_p^3\mathcal{A}(\rb_p)\omega_p}{4\hbar}\,\frac{\gamma_p}{\gamma_p+\gamma_{\rm rad}}\,\frac{\Gamma}{(\omega_{\rm WG}-\omega_p)^2+\Gamma^2/4},
+\end{align}
+where $\Gamma=\gamma_f+\gamma_p+\gamma_{\rm rad}$. We validate this expression by comparison with the full numerical evaluation based on Eqs.~(\ref{eq_Eelectron_aux_e_encounter3}) and (\ref{eq_Nabs_num}) (see below), finding excellent agreement when $\Delta=|\omega_p-\omega_{\rm WG}| $ is small compared with the combined linewidth [i.e., for $\Delta\lesssim\Gamma$]. This is precisely the regime in which absorption is governed by the near-resonant overlap of the two Lorentzian lineshapes (the particle and the waveguide mode) assumed in the derivation above. For $\Delta\gg\Gamma$, the overlap is dominated by the far spectral tails, so larger deviations from the analytical result in Eq.~(\ref{eq_Nabs_ana}) are expected, although the coupling is substantially reduced (i.e., away from resonance, a narrow particle response may overlap only weakly with the waveguide-mediated field). Under these off-resonance conditions, increasing $\gamma_p$  broadens the particle lineshape and improves the spectral overlap, although further increasing $\gamma_p$ reduces the peak particle response, resulting in a maximum of Eq.~(\ref{eq_Nabs_ana}) at $\gamma_p\approx2\Delta-\gamma_f$ for $2\Delta>\gamma_f$ and $\gamma_{\rm rad}\ll\gamma_p$. In contrast, on resonance ($\omega_p=\omega_{\rm WG}$), the number of absorbed photons is maximized at $\gamma_p=\sqrt{\gamma_{\rm rad}(\gamma_f+\gamma_{\rm rad})}$, while for $\gamma_p\ll\gamma_{\rm rad}$ the particle predominantly scatters the guided field.
+
+To assess the role of the waveguide in enhancing absorption, we compare the resulting number of absorbed photons ($N_{\rm WG}$) with that generated when the electron directly excites the particle ($N_0$), without the waveguide. We calculate $N_0$ using Eq.~(\ref{eq_Nabs_num}) but with the induced field substituted by the direct external electron field $\Eb^{\rm ext}(\rb_p,\omega)$, leading to $N_0\approx[2\alpha_{\rm fs}c\,a_p^3\omega_p/(vR)^2]\,\gamma_p/(\gamma_p+\gamma_{\rm rad})$, where $\alpha_{\rm fs}\approx1/137$ is the fine-structure constant and we assume a small scatterer ($\omega_p a_p/c\ll1$), such that we can approximate $|\Eb^{\rm ext}(\rb_p,\omega)|^2\approx(2e/vR)^2$ for an electron impact parameter $R$ relative to the particle center, such that $\omega_pR/v\gamma\ll1$, where $\gamma=1/\sqrt{1-v^2/c^2}$ is the Lorentz factor \cite{paper149}. For a fair comparison, we evaluate $N_0$ by setting $R=a_p$, which represents the most favorable conditions for direct excitation while avoiding penetration into the particle.
+
+We then define the enhancement factor $N_{\rm WG}/N_0$, which quantifies the increase in particle excitation mediated by the waveguide. This quantity compares waveguide-mediated excitation with direct electron–particle excitation and should therefore not be interpreted as an enhancement associated with bending the electron trajectory relative to a straight path. As discussed in Sec.~S3\,B of the SM \cite{EPAPSWGatom}, the field generated by the bent trajectory is instead benchmarked against that produced by a finite straight-line trajectory of length $L$. For $L=526~\mu$m, the spectrum produced by the finite straight-line trajectory has a linewidth comparable to that of the bent-trajectory spectrum shown in Fig.~\ref{Fig1}(d). The resulting enhancement factor is plotted in Fig.~\ref{Fig3} as a function of the normalized electron velocity $v/c$ for different particle--waveguide distances $b_p$ under resonance conditions [Fig.~\ref{Fig3}(a)], and for different values of the normalized detuning $\delta=|\omega_p/\omega_{\rm WG}-1|$ at a fixed particle--waveguide distance $b_p=0.1\,a$ [Fig.~\ref{Fig3}(b)]. In both panels, solid curves show numerical results obtained from Eq.~(\ref{eq_Nabs_num}), while dashed curves represent the corresponding analytical predictions from Eq.~(\ref{eq_Nabs_ana}). On resonance [Fig.~\ref{Fig3}(a)], reducing the particle--waveguide distance increases the enhancement, reflecting the stronger coupling of the absorber to the guided near field. The velocity dependence reflects the same competition discussed in Fig.~\ref{Fig2}, but here the maximum of $N_{\rm WG}/N_0$ defines an optimal velocity for which the waveguide-mediated field is simultaneously strong and spectrally concentrated. As expected, the enhancement is largest on resonance [blue curve in Fig.~\ref{Fig3}(b)], where the particle response is best matched to the waveguide-mediated spectrum, and it decreases progressively as the absorber is detuned away from the guided-mode frequency (orange and green curves). We plot only the resonant and red-detuned cases, since the corresponding blue-detuned curves overlap with the red-detuned ones. Analytical and numerical results are in excellent agreement in the resonant case, whereas deviations become more pronounced away from resonance.
+
+ % --- Figure 3 --------------------------------------------
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Fig3.pdf}
+\caption{Waveguide-mediated enhancement of small-particle excitation. We plot the velocity dependence of the excitation enhancement factor $N_{\rm WG}/N_0$ for {(a)} different particle--waveguide distances $b_p$ on resonance ($\omega_p=\omega_{\rm WG}$), and {(b)} different absorber detunings  $\delta=|\omega_p/\omega_{\rm WG}-1|$ at fixed $b_p=0.1\,a$. In both panels, we compare numerical [Eq.~(\ref{eq_Nabs_num}), solid curves] and analytical  [Eq.~(\ref{eq_Nabs_ana}), dashed curves] results. The particle size and nonradiative damping are $a_p=0.1\,a$ and $\gamma_p=\gamma_f$, and radiative damping is included. All other parameters are the same as in Fig.~\ref{Fig2}, and we set ${\rm Im}\{\epsilon\}=10^{-5}$. The inset in (a) shows a scheme of the system under consideration. Here, $a_p$ is the particle radius and $b_p$ is the surface-to-surface particle-waveguide separation.}
+\label{Fig3}
+\end{figure}
+
+Our results apply directly to resonant polaritonic nanoparticles placed in the guided near field away from the electron trajectory. In the near infrared ($\hbar\omega_p\sim1$~eV), a waveguide radius $a\sim200$~nm gives $\hbar\omega_{\rm WG}\sim1$~eV [using $a\omega_{\rm WG}/c\sim1$, Fig.~\ref{Fig1}(b)] and a field width $\hbar\gamma_f\sim1$~meV [from $\gamma_f/\omega_{\rm WG}\sim10^{-3}$, Fig.~\ref{Fig1}(d)]. Efficient absorption is obtained for $\omega_p\approx\omega_{\rm WG}$ and comparable nonradiative, radiative, and guided-field spectral widths, corresponding to a particle quality factor $Q=\omega_p/(\gamma_p+\gamma_{\rm rad})$ of the order of $10^3$. Narrow optical resonances approaching or satisfying this condition are encountered in various nanoscale systems, including low-temperature excitons in encapsulated transition-metal-dichalcogenide flakes \cite{CCR2017} and semiconductor quantum dots integrated with photonic structures \cite{AET2016,PWO2020}. For a matched absorber ($\gamma_p\sim\gamma_f$), Fig.~\ref{Fig3} predicts $N_{\rm WG}/N_0\sim10^3$ for $b_p\sim10$~nm. Since direct excitation gives $N_0\approx(2\alpha_{\rm fs}c\,a_p\omega_p/v^2)\,\gamma_p/(\gamma_p+\gamma_{\rm rad})$ for $a_p\sim10$~nm and $v/c\sim0.7$, waveguide mediation can raise the mean number of excitations per incident electron to the order of unity near resonance. Atoms optically trapped in the evanescent field of a waveguide \cite{VRS2010,KD2002} represent the narrow-linewidth limit, since their MHz natural widths correspond to $Q\sim10^{7}$--$10^{8}$, and the energy they extract from the guided field is predominantly reemitted as photons. For individual quantum emitters, the excitation probability additionally depends on the transition dipole and saturation effects. In the mid infrared ($\hbar\omega\sim0.1$~eV), a radius $a\sim2~\mu$m gives $\hbar\gamma_f\sim0.05$~meV, and suitable absorbers include phonon polaritons in SiC and hexagonal boron nitride, for which $Q\sim10^2$--$10^3$ \cite{CKC2014,CLG2015,LQS2020} is close to the guided-field value, thus offering the potential for enhancements of $10^2$--$10^3$ over direct excitation, provided that waveguide losses remain sufficiently small.
+
+% ---------------------------------------------------------
+In conclusion, we have shown that a dielectric waveguide can convert the broadband near field of a free electron into a spectrally concentrated guided wave packet that efficiently drives a nearby nanoscale absorber. A gate-controlled grazing trajectory tunes the closest approach to the waveguide and thereby the launched field. The resulting guided excitation is well described by a Lorentzian spectrum whose amplitude and linewidth are controlled by the electron velocity and dielectric losses. When this field drives a resonant particle, the number of absorbed photons can exceed that produced by direct bare-electron excitation by up to $\sim 10^3$ under attainable conditions, enabling a mean absorbed photon number of order unity per incident electron. The central result is a quantitative description of the complete electron--waveguide--absorber transfer process: the finite electron--waveguide encounter sets the amplitude and spectral width of the launched packet, while the final absorption is governed by its spectral and spatial overlap with the localized resonance. The electron--waveguide and waveguide--absorber stages can therefore be optimized by controlling the parameters of each stage through the electron velocity, incidence angle and gate voltage, waveguide dispersion and loss, and absorber detuning and damping. The scheme could be extended to optically trapped atoms held at finite distances from the waveguide, as well as to resonant nanoparticles on its surface, while keeping the electron spatially separated from the absorber at all times. With waveguides engineered for efficient coupling to quantum emitters \cite{SF2005,GCD2025}, this mechanism could also generate entanglement between electron energy losses (associated with the emission of guided photons) and emitter excitations. Although we have focused on low-loss dielectric waveguides, plasmonic or hybrid platforms could further increase confinement and extend the concept to quantum emitters, electron-beam spectroscopy, and integrated nanoscale light sources.
+
+{\it Acknowledgments}---This work has been supported in part by the European Research Council (Adv. Grant 101141220-QUEFES) and the Spanish MICIU (PID2024-157421NB-I00 and Severo Ochoa CEX2024-001490-S).
+
+%\bibliography{../../../bibtex/refsL.bib}
+
+%merlin.mbs apsrev4-1.bst 2010-07-25 4.21a (PWD, AO, DPC) hacked
+%Control: key (0)
+%Control: author (0) dotless jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (1) range
+%Control: year (0) verbatim
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{53}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{http://dx.doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {{Garc\'{\i}a de Abajo}}(2010)}]{paper149}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont
+  {{Garc\'{\i}a de Abajo}}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Optical excitations in electron microscopy},}\ }\href {\doibase
+  10.1103/RevModPhys.82.209} {\bibfield  {journal} {\bibinfo  {journal} {Rev.\
+  Mod.\ Phys.}\ }\textbf {\bibinfo {volume} {82}},\ \bibinfo {pages} {209--275}
+  (\bibinfo {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Roques-Carmes}\ \emph {et~al.}(2023)\citenamefont
+  {Roques-Carmes}, \citenamefont {Kooi}, \citenamefont {Yang}, \citenamefont
+  {Rivera}, \citenamefont {Keathley}, \citenamefont {Joannopoulos},
+  \citenamefont {Johnson}, \citenamefont {Kaminer}, \citenamefont {Berggren},\
+  and\ \citenamefont {Solja{\v{c}}i{\'c}}}]{CKY2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Roques-Carmes}}, \bibinfo {author} {\bibfnamefont {S.~E.}\ \bibnamefont
+  {Kooi}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Yang}}, \bibinfo
+  {author} {\bibfnamefont {N.}~\bibnamefont {Rivera}}, \bibinfo {author}
+  {\bibfnamefont {P.~D.}\ \bibnamefont {Keathley}}, \bibinfo {author}
+  {\bibfnamefont {J.~D.}\ \bibnamefont {Joannopoulos}}, \bibinfo {author}
+  {\bibfnamefont {S.~G.}\ \bibnamefont {Johnson}}, \bibinfo {author}
+  {\bibfnamefont {I.}~\bibnamefont {Kaminer}}, \bibinfo {author} {\bibfnamefont
+  {K.~K.}\ \bibnamefont {Berggren}}, \ and\ \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Solja{\v{c}}i{\'c}}},\ }\bibfield  {title} {\enquote
+  {\bibinfo {title} {Free-electron--light interactions in nanophotonics},}\
+  }\href {\doibase 10.1063/5.0118096} {\bibfield  {journal} {\bibinfo
+  {journal} {Appl.\ Phys.\ Rev.}\ }\textbf {\bibinfo {volume} {10}},\ \bibinfo
+  {pages} {011303} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Dong}\ \emph {et~al.}(2022)\citenamefont {Dong},
+  \citenamefont {Mahfoud}, \citenamefont {Paniagua-Dom{\'\i}nguez},
+  \citenamefont {Wang}, \citenamefont {Fern\'andez-Dom\'{\i}nguez},
+  \citenamefont {Gorelik}, \citenamefont {Ha}, \citenamefont {Tjiptoharsono},
+  \citenamefont {Kuznetsov}, \citenamefont {Bosman},\ and\ \citenamefont
+  {Yang}}]{DMP2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
+  {Dong}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Mahfoud}},
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Paniagua-Dom{\'\i}nguez}}, \bibinfo {author} {\bibfnamefont
+  {H.}~\bibnamefont {Wang}}, \bibinfo {author} {\bibfnamefont {A.~I.}\
+  \bibnamefont {Fern\'andez-Dom\'{\i}nguez}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Gorelik}}, \bibinfo {author} {\bibfnamefont {S.~T.}\
+  \bibnamefont {Ha}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Tjiptoharsono}}, \bibinfo {author} {\bibfnamefont {A.~I.}\ \bibnamefont
+  {Kuznetsov}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Bosman}}, \
+  and\ \bibinfo {author} {\bibfnamefont {J.~K.~W.}\ \bibnamefont {Yang}},\
+  }\bibfield  {title} {\enquote {\bibinfo {title} {Nanoscale mapping of
+  optically inaccessible bound-states-in-the-continuum},}\ }\href {\doibase
+  10.1038/s41377-021-00707-2} {\bibfield  {journal} {\bibinfo  {journal}
+  {Light\ Sci.\ Appl.}\ }\textbf {\bibinfo {volume} {11}},\ \bibinfo {pages}
+  {20} (\bibinfo {year} {2022})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Alexander}\ \emph {et~al.}(2021)\citenamefont
+  {Alexander}, \citenamefont {Flauraud},\ and\ \citenamefont
+  {Demming-Janssen}}]{AFD2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~T.~L.}\
+  \bibnamefont {Alexander}}, \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont
+  {Flauraud}}, \ and\ \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Demming-Janssen}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Near-field mapping of photonic eigenmodes in patterned silicon nanocavities
+  by electron energy-loss spectroscopy},}\ }\href {\doibase
+  10.1021/acsnano.1c06065} {\bibfield  {journal} {\bibinfo  {journal} {ACS\
+  Nano}\ }\textbf {\bibinfo {volume} {15}},\ \bibinfo {pages} {16501--16514}
+  (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Le Thomas}}\ \emph {et~al.}(2013)\citenamefont {{Le
+  Thomas}}, \citenamefont {Alexander}, \citenamefont {Cantoni}, \citenamefont
+  {Sigle}, \citenamefont {Houdr\'e},\ and\ \citenamefont
+  {H\'ebert}}]{LTA2013_2}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {{Le
+  Thomas}}}, \bibinfo {author} {\bibfnamefont {D.~T.~L.}\ \bibnamefont
+  {Alexander}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Cantoni}},
+  \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Sigle}}, \bibinfo
+  {author} {\bibfnamefont {R.}~\bibnamefont {Houdr\'e}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {C.}~\bibnamefont {H\'ebert}},\ }\bibfield  {title}
+  {\enquote {\bibinfo {title} {Imaging of high-${Q}$ cavity optical modes by
+  electron energy-loss microscopy},}\ }\href {\doibase
+  10.1103/PhysRevB.87.155314} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys.\ Rev.\ B}\ }\textbf {\bibinfo {volume} {87}},\ \bibinfo {pages}
+  {155314} (\bibinfo {year} {2013})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Batson}\ \emph {et~al.}(2002)\citenamefont {Batson},
+  \citenamefont {Dellby},\ and\ \citenamefont {Krivanek}}]{BDK2002}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~E.}\ \bibnamefont
+  {Batson}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Dellby}}, \
+  and\ \bibinfo {author} {\bibfnamefont {O.~L.}\ \bibnamefont {Krivanek}},\
+  }\bibfield  {title} {\enquote {\bibinfo {title} {Sub-{\aa}ngstrom resolution
+  using aberration corrected electron optics},}\ }\href {\doibase
+  10.1038/nature00972} {\bibfield  {journal} {\bibinfo  {journal} {Nature}\
+  }\textbf {\bibinfo {volume} {418}},\ \bibinfo {pages} {617--620} (\bibinfo
+  {year} {2002})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Nellist}\ \emph {et~al.}(2004)\citenamefont
+  {Nellist}, \citenamefont {Chisholm}, \citenamefont {Dellby}, \citenamefont
+  {Krivanek}, \citenamefont {Murfitt}, \citenamefont {Szilagyi}, \citenamefont
+  {Lupini}, \citenamefont {Borisevich}, \citenamefont {{Sides, Jr.}},\ and\
+  \citenamefont {Pennycook}}]{NCD2004}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~D.}\ \bibnamefont
+  {Nellist}}, \bibinfo {author} {\bibfnamefont {M.~F.}\ \bibnamefont
+  {Chisholm}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Dellby}},
+  \bibinfo {author} {\bibfnamefont {O.~L.}\ \bibnamefont {Krivanek}}, \bibinfo
+  {author} {\bibfnamefont {M.~F.}\ \bibnamefont {Murfitt}}, \bibinfo {author}
+  {\bibfnamefont {Z.~S.}\ \bibnamefont {Szilagyi}}, \bibinfo {author}
+  {\bibfnamefont {A.~R.}\ \bibnamefont {Lupini}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Borisevich}}, \bibinfo {author}
+  {\bibfnamefont {W.~H.}\ \bibnamefont {{Sides, Jr.}}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {S.~J.}\ \bibnamefont {Pennycook}},\ }\bibfield
+  {title} {\enquote {\bibinfo {title} {Direct {sub-angstrom} imaging of a
+  crystal lattice},}\ }\href {\doibase 10.1126/science.1100965} {\bibfield
+  {journal} {\bibinfo  {journal} {Science}\ }\textbf {\bibinfo {volume}
+  {305}},\ \bibinfo {pages} {1741} (\bibinfo {year} {2004})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Muller}\ \emph {et~al.}(2008)\citenamefont {Muller},
+  \citenamefont {{Fitting Kourkoutis}}, \citenamefont {Murfitt}, \citenamefont
+  {Song}, \citenamefont {Hwang}, \citenamefont {Silcox}, \citenamefont
+  {Dellby},\ and\ \citenamefont {Krivanek}}]{MKM2008}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~A.}\ \bibnamefont
+  {Muller}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {{Fitting
+  Kourkoutis}}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Murfitt}},
+  \bibinfo {author} {\bibfnamefont {J.~H.}\ \bibnamefont {Song}}, \bibinfo
+  {author} {\bibfnamefont {H.~Y.}\ \bibnamefont {Hwang}}, \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Silcox}}, \bibinfo {author} {\bibfnamefont
+  {N.}~\bibnamefont {Dellby}}, \ and\ \bibinfo {author} {\bibfnamefont {O.~L.}\
+  \bibnamefont {Krivanek}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Atomic-scale chemical imaging of composition and bonding by
+  aberration-corrected microscopy},}\ }\href {\doibase 10.1126/science.1148820}
+  {\bibfield  {journal} {\bibinfo  {journal} {Science}\ }\textbf {\bibinfo
+  {volume} {319}},\ \bibinfo {pages} {1073--1076} (\bibinfo {year}
+  {2008})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Krivanek}\ \emph {et~al.}(2014)\citenamefont
+  {Krivanek}, \citenamefont {Lovejoy}, \citenamefont {Dellby}, \citenamefont
+  {Aoki}, \citenamefont {Carpenter}, \citenamefont {Rez}, \citenamefont
+  {Soignard}, \citenamefont {Zhu}, \citenamefont {Batson}, \citenamefont
+  {Lagos}, \citenamefont {Egerton},\ and\ \citenamefont {Crozier}}]{KLD2014}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {O.~L.}\ \bibnamefont
+  {Krivanek}}, \bibinfo {author} {\bibfnamefont {T.~C.}\ \bibnamefont
+  {Lovejoy}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Dellby}},
+  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Aoki}}, \bibinfo {author}
+  {\bibfnamefont {R.~W.}\ \bibnamefont {Carpenter}}, \bibinfo {author}
+  {\bibfnamefont {P.}~\bibnamefont {Rez}}, \bibinfo {author} {\bibfnamefont
+  {E.}~\bibnamefont {Soignard}}, \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Zhu}}, \bibinfo {author} {\bibfnamefont {P.~E.}\
+  \bibnamefont {Batson}}, \bibinfo {author} {\bibfnamefont {M.~J.}\
+  \bibnamefont {Lagos}}, \bibinfo {author} {\bibfnamefont {R.~F.}\ \bibnamefont
+  {Egerton}}, \ and\ \bibinfo {author} {\bibfnamefont {P.~A.}\ \bibnamefont
+  {Crozier}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Vibrational
+  spectroscopy in the electron microscope},}\ }\href {\doibase
+  10.1038/nature13870} {\bibfield  {journal} {\bibinfo  {journal} {Nature}\
+  }\textbf {\bibinfo {volume} {514}},\ \bibinfo {pages} {209--212} (\bibinfo
+  {year} {2014})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Garc\'{\i}a de Abajo}}\ \emph
+  {et~al.}(2025)\citenamefont {{Garc\'{\i}a de Abajo}}, \citenamefont {Polman},
+  \citenamefont {Velasco}, \citenamefont {Kociak}, \citenamefont {Tizei},
+  \citenamefont {St\'ephan}, \citenamefont {Meuret}, \citenamefont {Sannomiya},
+  \citenamefont {Akiba}, \citenamefont {Auad}, \citenamefont {Feist},
+  \citenamefont {Ropers}, \citenamefont {Baum}, \citenamefont {Gaida},
+  \citenamefont {Sivis}, \citenamefont {Louren\c{c}o-Martins}, \citenamefont
+  {Serafini}, \citenamefont {Verbeeck}, \citenamefont {Kone\v{c}n\'a},
+  \citenamefont {Talebi}, \citenamefont {Ferrari}, \citenamefont {Duncan},
+  \citenamefont {Bravi}, \citenamefont {Ostroman}, \citenamefont {Vanacore},
+  \citenamefont {Nussinson}, \citenamefont {Ruimy}, \citenamefont {Adiv},
+  \citenamefont {Niedermayr}, \citenamefont {Kaminer}, \citenamefont {{Di
+  Giulio}}, \citenamefont {Kfir}, \citenamefont {Zhao}, \citenamefont {Shiloh},
+  \citenamefont {Morimoto}, \citenamefont {Koz\'ak}, \citenamefont
+  {Hommelhoff}, \citenamefont {Barantani}, \citenamefont {Carbone},
+  \citenamefont {Chahshouri}, \citenamefont {Albrecht}, \citenamefont {Rey},
+  \citenamefont {Coenen}, \citenamefont {Kieft}, \citenamefont {{Lalandec
+  Robert}}, \citenamefont {{de Jong}},\ and\ \citenamefont
+  {Sol\`a-Garcia}}]{proc058}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont
+  {{Garc\'{\i}a de Abajo}}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Polman}}, \bibinfo {author} {\bibfnamefont {C.~I.}\ \bibnamefont {Velasco}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Kociak}}, \bibinfo
+  {author} {\bibfnamefont {L.~H.~G.}\ \bibnamefont {Tizei}}, \bibinfo {author}
+  {\bibfnamefont {O.}~\bibnamefont {St\'ephan}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Meuret}}, \bibinfo {author} {\bibfnamefont
+  {T.}~\bibnamefont {Sannomiya}}, \bibinfo {author} {\bibfnamefont
+  {K.}~\bibnamefont {Akiba}}, \bibinfo {author} {\bibfnamefont
+  {Y.}~\bibnamefont {Auad}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Feist}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Ropers}},
+  \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Baum}}, \bibinfo {author}
+  {\bibfnamefont {J.~H.}\ \bibnamefont {Gaida}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Sivis}}, \bibinfo {author} {\bibfnamefont
+  {H.}~\bibnamefont {Louren\c{c}o-Martins}}, \bibinfo {author} {\bibfnamefont
+  {L.}~\bibnamefont {Serafini}}, \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Verbeeck}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Kone\v{c}n\'a}}, \bibinfo {author} {\bibfnamefont
+  {N.}~\bibnamefont {Talebi}}, \bibinfo {author} {\bibfnamefont {B.~M.}\
+  \bibnamefont {Ferrari}}, \bibinfo {author} {\bibfnamefont {C.~J.~R.}\
+  \bibnamefont {Duncan}}, \bibinfo {author} {\bibfnamefont {M.~G.}\
+  \bibnamefont {Bravi}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Ostroman}}, \bibinfo {author} {\bibfnamefont {G.~M.}\ \bibnamefont
+  {Vanacore}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Nussinson}},
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Ruimy}}, \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Adiv}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Niedermayr}}, \bibinfo {author}
+  {\bibfnamefont {I.}~\bibnamefont {Kaminer}}, \bibinfo {author} {\bibfnamefont
+  {V.}~\bibnamefont {{Di Giulio}}}, \bibinfo {author} {\bibfnamefont
+  {O.}~\bibnamefont {Kfir}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
+  {Zhao}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Shiloh}},
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Morimoto}}, \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Koz\'ak}}, \bibinfo {author}
+  {\bibfnamefont {P.}~\bibnamefont {Hommelhoff}}, \bibinfo {author}
+  {\bibfnamefont {F.}~\bibnamefont {Barantani}}, \bibinfo {author}
+  {\bibfnamefont {F.}~\bibnamefont {Carbone}}, \bibinfo {author} {\bibfnamefont
+  {F.}~\bibnamefont {Chahshouri}}, \bibinfo {author} {\bibfnamefont
+  {W.}~\bibnamefont {Albrecht}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Rey}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Coenen}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Kieft}},
+  \bibinfo {author} {\bibfnamefont {H.~L.}\ \bibnamefont {{Lalandec Robert}}},
+  \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {{de Jong}}}, \ and\
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Sol\`a-Garcia}},\
+  }\bibfield  {title} {\enquote {\bibinfo {title} {Roadmap for quantum
+  nanophotonics with free electrons},}\ }\href {\doibase
+  10.1021/acsphotonics.5c00585} {\bibfield  {journal} {\bibinfo  {journal}
+  {ACS\ Photonics}\ }\textbf {\bibinfo {volume} {12}},\ \bibinfo {pages}
+  {4760--4817} (\bibinfo {year} {2025})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kordahl}\ \emph {et~al.}(2021)\citenamefont
+  {Kordahl}, \citenamefont {Alexander},\ and\ \citenamefont {Dwyer}}]{KAD2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Kordahl}}, \bibinfo {author} {\bibfnamefont {D.~T.~L.}\ \bibnamefont
+  {Alexander}}, \ and\ \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Dwyer}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Waveguide modes
+  spatially resolved by low-loss {STEM}-{EELS}},}\ }\href {\doibase
+  10.1103/PhysRevB.103.134109} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys.\ Rev.\ B}\ }\textbf {\bibinfo {volume} {103}},\ \bibinfo {pages}
+  {134109} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Brenny}\ \emph {et~al.}(2016)\citenamefont {Brenny},
+  \citenamefont {Beggs}, \citenamefont {{van der Wel}}, \citenamefont
+  {Kuipers},\ and\ \citenamefont {Polman}}]{BBV2016}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.~J.~M.}\
+  \bibnamefont {Brenny}}, \bibinfo {author} {\bibfnamefont {D.~M.}\
+  \bibnamefont {Beggs}}, \bibinfo {author} {\bibfnamefont {R.~E.~C.}\
+  \bibnamefont {{van der Wel}}}, \bibinfo {author} {\bibfnamefont
+  {L.}~\bibnamefont {Kuipers}}, \ and\ \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Polman}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Near-infrared spectroscopic cathodoluminescence imaging polarimetry on
+  silicon photonic crystal waveguides},}\ }\href {\doibase
+  10.1021/acsphotonics.6b00557} {\bibfield  {journal} {\bibinfo  {journal}
+  {ACS\ Photonics}\ }\textbf {\bibinfo {volume} {3}},\ \bibinfo {pages}
+  {2112--2121} (\bibinfo {year} {2016})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Coenen}\ \emph {et~al.}(2013)\citenamefont {Coenen},
+  \citenamefont {{van de Groep}},\ and\ \citenamefont {Polman}}]{CVG2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Coenen}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {{van de
+  Groep}}}, \ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Polman}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Resonant modes
+  of single silicon nanocavities excited by electron irradiation},}\ }\href
+  {\doibase 10.1021/nn3056862} {\bibfield  {journal} {\bibinfo  {journal} {ACS\
+  Nano}\ }\textbf {\bibinfo {volume} {7}},\ \bibinfo {pages} {1689--1698}
+  (\bibinfo {year} {2013})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Benda\~{n}a}}\ \emph {et~al.}(2011)\citenamefont
+  {{Benda\~{n}a}}, \citenamefont {Polman},\ and\ \citenamefont {{Garc\'{\i}a de
+  Abajo}}}]{paper180}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {X.~M.}\ \bibnamefont
+  {{Benda\~{n}a}}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Polman}}, \ and\ \bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont
+  {{Garc\'{\i}a de Abajo}}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Single-photon generation by electron beams},}\ }\href {\doibase
+  10.1021/nl1034732} {\bibfield  {journal} {\bibinfo  {journal} {Nano\ Lett.}\
+  }\textbf {\bibinfo {volume} {11}},\ \bibinfo {pages} {5099--5103} (\bibinfo
+  {year} {2011})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Rasmussen}\ \emph {et~al.}(2024)\citenamefont
+  {Rasmussen}, \citenamefont {{Rodr{\'\i}guez Echarri}}, \citenamefont {Cox},\
+  and\ \citenamefont {{Garc\'{\i}a de Abajo}}}]{paper430}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.~P.}\ \bibnamefont
+  {Rasmussen}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {{Rodr{\'\i}guez Echarri}}}, \bibinfo {author} {\bibfnamefont {J.~D.}\
+  \bibnamefont {Cox}}, \ and\ \bibinfo {author} {\bibfnamefont {F.~J.}\
+  \bibnamefont {{Garc\'{\i}a de Abajo}}},\ }\bibfield  {title} {\enquote
+  {\bibinfo {title} {Generation of entangled waveguided photon pairs by free
+  electrons},}\ }\href {\doibase 10.1126/sciadv.adn6312} {\bibfield  {journal}
+  {\bibinfo  {journal} {Sci.\ Adv.}\ }\textbf {\bibinfo {volume} {10}},\
+  \bibinfo {pages} {eadn6312} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cai}\ \emph {et~al.}(2009)\citenamefont {Cai},
+  \citenamefont {Sainidou}, \citenamefont {Xu}, \citenamefont {Polman},\ and\
+  \citenamefont {{Garc\'{\i}a de Abajo}}}]{paper123}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Cai}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Sainidou}},
+  \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Xu}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Polman}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {F.~J.}\ \bibnamefont {{Garc\'{\i}a de Abajo}}},\ }\bibfield
+  {title} {\enquote {\bibinfo {title} {Efficient generation of propagating
+  plasmons by electron beams},}\ }\href {\doibase 10.1021/nl803825n} {\bibfield
+   {journal} {\bibinfo  {journal} {Nano\ Lett.}\ }\textbf {\bibinfo {volume}
+  {9}},\ \bibinfo {pages} {1176--1181} (\bibinfo {year} {2009})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Feist}\ \emph {et~al.}(2022)\citenamefont {Feist},
+  \citenamefont {Huang}, \citenamefont {Arend}, \citenamefont {Yang},
+  \citenamefont {Henke}, \citenamefont {Raja}, \citenamefont {Kappert},
+  \citenamefont {Wang}, \citenamefont {{Louren{\c{c}}o-Martins}}, \citenamefont
+  {Qiu}, \citenamefont {Liu}, \citenamefont {Kfir}, \citenamefont
+  {Kippenberg},\ and\ \citenamefont {Ropers}}]{FHA2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Feist}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Huang}},
+  \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Arend}}, \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Yang}}, \bibinfo {author}
+  {\bibfnamefont {J.-W.}\ \bibnamefont {Henke}}, \bibinfo {author}
+  {\bibfnamefont {A.~S.}\ \bibnamefont {Raja}}, \bibinfo {author}
+  {\bibfnamefont {F.~J.}\ \bibnamefont {Kappert}}, \bibinfo {author}
+  {\bibfnamefont {R.~N.}\ \bibnamefont {Wang}}, \bibinfo {author}
+  {\bibfnamefont {H.}~\bibnamefont {{Louren{\c{c}}o-Martins}}}, \bibinfo
+  {author} {\bibfnamefont {Z.}~\bibnamefont {Qiu}}, \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Liu}}, \bibinfo {author} {\bibfnamefont
+  {O.}~\bibnamefont {Kfir}}, \bibinfo {author} {\bibfnamefont {T.~J.}\
+  \bibnamefont {Kippenberg}}, \ and\ \bibinfo {author} {\bibfnamefont
+  {C.}~\bibnamefont {Ropers}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Cavity-mediated electron-photon pairs},}\ }\href {\doibase
+  10.1126/science.abo5037} {\bibfield  {journal} {\bibinfo  {journal}
+  {Science}\ }\textbf {\bibinfo {volume} {377}},\ \bibinfo {pages} {777--780}
+  (\bibinfo {year} {2022})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Arend}\ \emph {et~al.}(2025)\citenamefont {Arend},
+  \citenamefont {Huang}, \citenamefont {Feist}, \citenamefont {Yang},
+  \citenamefont {Henke}, \citenamefont {Qiu}, \citenamefont {Jeng},
+  \citenamefont {Raja}, \citenamefont {Haindl}, \citenamefont {Wang},
+  \citenamefont {Kippenberg},\ and\ \citenamefont {Ropers}}]{AHF2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Arend}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Huang}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Feist}}, \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Yang}}, \bibinfo {author}
+  {\bibfnamefont {J.-W.}\ \bibnamefont {Henke}}, \bibinfo {author}
+  {\bibfnamefont {Z.}~\bibnamefont {Qiu}}, \bibinfo {author} {\bibfnamefont
+  {H.}~\bibnamefont {Jeng}}, \bibinfo {author} {\bibfnamefont {A.~S.}\
+  \bibnamefont {Raja}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Haindl}}, \bibinfo {author} {\bibfnamefont {R.~N.}\ \bibnamefont {Wang}},
+  \bibinfo {author} {\bibfnamefont {T.~J.}\ \bibnamefont {Kippenberg}}, \ and\
+  \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Ropers}},\ }\bibfield
+  {title} {\enquote {\bibinfo {title} {Electrons herald non-classical light},}\
+  }\href {\doibase 10.1038/s41567-025-03033-1} {\bibfield  {journal} {\bibinfo
+  {journal} {Nat.\ Phys.}\ }\textbf {\bibinfo {volume} {21}},\ \bibinfo {pages}
+  {1855--1862} (\bibinfo {year} {2025})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Di Giulio}}\ \emph {et~al.}(2024)\citenamefont {{Di
+  Giulio}}, \citenamefont {Akerboom}, \citenamefont {Polman},\ and\
+  \citenamefont {{Garc\'{\i}a de Abajo}}}]{paper433}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {{Di
+  Giulio}}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Akerboom}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Polman}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {F.~J.}\ \bibnamefont {{Garc\'{\i}a de Abajo}}},\
+  }\bibfield  {title} {\enquote {\bibinfo {title} {Toward optimum coupling
+  between free electrons and confined optical modes},}\ }\href {\doibase
+  10.1021/acsnano.3c12977} {\bibfield  {journal} {\bibinfo  {journal} {ACS\
+  Nano}\ }\textbf {\bibinfo {volume} {18}},\ \bibinfo {pages} {14255--14275}
+  (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Tong}\ \emph {et~al.}(2003)\citenamefont {Tong},
+  \citenamefont {Gattass}, \citenamefont {Ashcom}, \citenamefont {He},
+  \citenamefont {Lou}, \citenamefont {Shen}, \citenamefont {Maxwell},\ and\
+  \citenamefont {Mazur}}]{TGA2003}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Tong}}, \bibinfo {author} {\bibfnamefont {R.~R.}\ \bibnamefont {Gattass}},
+  \bibinfo {author} {\bibfnamefont {J.~B.}\ \bibnamefont {Ashcom}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {He}}, \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Lou}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Shen}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Maxwell}}, \ and\ \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Mazur}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Subwavelength-diameter silica wires for low-loss optical wave guiding},}\
+  }\href {\doibase 10.1038/nature02193} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature}\ }\textbf {\bibinfo {volume} {426}},\ \bibinfo {pages}
+  {816--819} (\bibinfo {year} {2003})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Oulton}\ \emph {et~al.}(2008)\citenamefont {Oulton},
+  \citenamefont {Sorger}, \citenamefont {Genov}, \citenamefont {Pile},\ and\
+  \citenamefont {Zhang}}]{OSG2008}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~F.}\ \bibnamefont
+  {Oulton}}, \bibinfo {author} {\bibfnamefont {V.~J.}\ \bibnamefont {Sorger}},
+  \bibinfo {author} {\bibfnamefont {D.~A.}\ \bibnamefont {Genov}}, \bibinfo
+  {author} {\bibfnamefont {D.~F.~P.}\ \bibnamefont {Pile}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {X.}~\bibnamefont {Zhang}},\ }\bibfield  {title}
+  {\enquote {\bibinfo {title} {A hybrid plasmonic waveguide for subwavelength
+  confinement and long-range propagation},}\ }\href {\doibase
+  10.1038/nphoton.2008.131} {\bibfield  {journal} {\bibinfo  {journal} {Nat.\
+  Photonics}\ }\textbf {\bibinfo {volume} {2}},\ \bibinfo {pages} {496--500}
+  (\bibinfo {year} {2008})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Meng}\ \emph {et~al.}(2021)\citenamefont {Meng},
+  \citenamefont {Chen}, \citenamefont {Lu}, \citenamefont {Ding}, \citenamefont
+  {Cusano}, \citenamefont {Fan}, \citenamefont {Hu}, \citenamefont {Wang},
+  \citenamefont {Xie}, \citenamefont {Liu}, \citenamefont {Yang}, \citenamefont
+  {Liu}, \citenamefont {Gong}, \citenamefont {Xiao}, \citenamefont {Sun},
+  \citenamefont {Zhang}, \citenamefont {Yuan},\ and\ \citenamefont
+  {Ni}}]{MCL2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Meng}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Chen}}, \bibinfo
+  {author} {\bibfnamefont {L.}~\bibnamefont {Lu}}, \bibinfo {author}
+  {\bibfnamefont {Y.}~\bibnamefont {Ding}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Cusano}}, \bibinfo {author} {\bibfnamefont {J.~A.}\
+  \bibnamefont {Fan}}, \bibinfo {author} {\bibfnamefont {Q.}~\bibnamefont
+  {Hu}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Wang}}, \bibinfo
+  {author} {\bibfnamefont {Z.}~\bibnamefont {Xie}}, \bibinfo {author}
+  {\bibfnamefont {Z.}~\bibnamefont {Liu}}, \bibinfo {author} {\bibfnamefont
+  {Y.}~\bibnamefont {Yang}}, \bibinfo {author} {\bibfnamefont {Q.}~\bibnamefont
+  {Liu}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Gong}}, \bibinfo
+  {author} {\bibfnamefont {Q.}~\bibnamefont {Xiao}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Sun}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Zhang}}, \bibinfo {author} {\bibfnamefont
+  {Z.}~\bibnamefont {Yuan}}, \ and\ \bibinfo {author} {\bibfnamefont
+  {X.}~\bibnamefont {Ni}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Optical meta-waveguides for integrated photonics and beyond},}\ }\href
+  {\doibase 10.1038/s41377-021-00655-x} {\bibfield  {journal} {\bibinfo
+  {journal} {Light\ Sci.\ Appl.}\ }\textbf {\bibinfo {volume} {10}},\ \bibinfo
+  {pages} {235} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Snyder}\ and\ \citenamefont {Love}(1983)}]{SL1983}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~W.}\ \bibnamefont
+  {Snyder}}\ and\ \bibinfo {author} {\bibfnamefont {J.~D.}\ \bibnamefont
+  {Love}},\ }\href {\doibase 10.1007/978-1-4613-2813-1} {\emph {\bibinfo
+  {title} {Optical Waveguide Theory}}}\ (\bibinfo  {publisher} {Springer},\
+  \bibinfo {address} {New York},\ \bibinfo {year} {1983})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bogaerts}\ and\ \citenamefont
+  {Chrostowski}(2018)}]{BC2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Bogaerts}}\ and\ \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Chrostowski}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Silicon
+  photonics circuit design: methods, tools and challenges},}\ }\href {\doibase
+  10.1002/lpor.201700237} {\bibfield  {journal} {\bibinfo  {journal} {Laser\
+  Photonics\ Rev.}\ }\textbf {\bibinfo {volume} {12}},\ \bibinfo {pages}
+  {1700237} (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Shekhar}\ \emph {et~al.}(2024)\citenamefont
+  {Shekhar}, \citenamefont {Bogaerts}, \citenamefont {Chrostowski},
+  \citenamefont {Bowers}, \citenamefont {Hochberg}, \citenamefont {Soref},\
+  and\ \citenamefont {Shastri}}]{SBC2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Shekhar}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Bogaerts}},
+  \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Chrostowski}}, \bibinfo
+  {author} {\bibfnamefont {J.~E.}\ \bibnamefont {Bowers}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Hochberg}}, \bibinfo {author}
+  {\bibfnamefont {R.}~\bibnamefont {Soref}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {B.~J.}\ \bibnamefont {Shastri}},\ }\bibfield  {title}
+  {\enquote {\bibinfo {title} {Roadmapping the next generation of silicon
+  photonics},}\ }\href {\doibase 10.1038/s41467-024-44750-0} {\bibfield
+  {journal} {\bibinfo  {journal} {Nat.\ Commun.}\ }\textbf {\bibinfo {volume}
+  {15}},\ \bibinfo {pages} {751} (\bibinfo {year} {2024})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Fang}\ \emph {et~al.}(2009)\citenamefont {Fang},
+  \citenamefont {Wei}, \citenamefont {Hao}, \citenamefont {Nordlander},\ and\
+  \citenamefont {Xu}}]{FWH2009}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Fang}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Wei}}, \bibinfo
+  {author} {\bibfnamefont {F.}~\bibnamefont {Hao}}, \bibinfo {author}
+  {\bibfnamefont {P.}~\bibnamefont {Nordlander}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {H.}~\bibnamefont {Xu}},\ }\bibfield  {title} {\enquote
+  {\bibinfo {title} {Remote-excitation surface-enhanced {Raman} scattering
+  using propagating {Ag} nanowire plasmons},}\ }\href {\doibase
+  10.1021/nl900321e} {\bibfield  {journal} {\bibinfo  {journal} {Nano\ Lett.}\
+  }\textbf {\bibinfo {volume} {9}},\ \bibinfo {pages} {2049--2053} (\bibinfo
+  {year} {2009})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Redolat}\ \emph {et~al.}(2025)\citenamefont
+  {Redolat}, \citenamefont {Arenas-Ortega}, \citenamefont {Barreda},
+  \citenamefont {Griol}, \citenamefont {Pinilla-Cienfuegos},\ and\
+  \citenamefont {Mart\'{\i}nez}}]{RAO2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Redolat}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Arenas-Ortega}}, \bibinfo {author} {\bibfnamefont {\'A.}\ \bibnamefont
+  {Barreda}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Griol}},
+  \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Pinilla-Cienfuegos}}, \
+  and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Mart\'{\i}nez}},\
+  }\bibfield  {title} {\enquote {\bibinfo {title} {Polarization-insensitive
+  integration of nanoparticle-on-a-slit cavities with dielectric waveguides for
+  on-chip surface enhanced {R}aman spectroscopy},}\ }\href {\doibase
+  10.1038/s44310-025-00064-7} {\bibfield  {journal} {\bibinfo  {journal} {npj\
+  Nanophoton.}\ }\textbf {\bibinfo {volume} {2}},\ \bibinfo {pages} {17}
+  (\bibinfo {year} {2025})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Espinosa-Soria}\ \emph {et~al.}(2016)\citenamefont
+  {Espinosa-Soria}, \citenamefont {Griol},\ and\ \citenamefont
+  {Mart\'{i}nez}}]{ESG2016}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Espinosa-Soria}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Griol}}, \ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Mart\'{i}nez}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Experimental measurement of plasmonic nanostructures embedded in silicon
+  waveguide gaps},}\ }\href {\doibase 10.1364/OE.24.009592} {\bibfield
+  {journal} {\bibinfo  {journal} {Opt.\ Express}\ }\textbf {\bibinfo {volume}
+  {24}},\ \bibinfo {pages} {9592--9601} (\bibinfo {year} {2016})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Chamanzar}\ \emph {et~al.}(2013)\citenamefont
+  {Chamanzar}, \citenamefont {Xia}, \citenamefont {Yegnanarayanan},\ and\
+  \citenamefont {Adibi}}]{CXY2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Chamanzar}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Xia}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Yegnanarayanan}}, \ and\
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Adibi}},\ }\bibfield
+  {title} {\enquote {\bibinfo {title} {Hybrid integrated plasmonic-photonic
+  waveguides for on-chip localized surface plasmon resonance ({LSPR}) sensing
+  and spectroscopy},}\ }\href {\doibase 10.1364/OE.21.032086} {\bibfield
+  {journal} {\bibinfo  {journal} {Opt.\ Express}\ }\textbf {\bibinfo {volume}
+  {21}},\ \bibinfo {pages} {32086--32098} (\bibinfo {year} {2013})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {{Bernal Arango}}\ \emph {et~al.}(2012)\citenamefont
+  {{Bernal Arango}}, \citenamefont {Kwadrin},\ and\ \citenamefont
+  {Koenderink}}]{BAK2012}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {{Bernal Arango}}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Kwadrin}}, \ and\ \bibinfo {author} {\bibfnamefont {A.~F.}\ \bibnamefont
+  {Koenderink}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Plasmonic
+  antennas hybridized with dielectric waveguides},}\ }\href {\doibase
+  10.1021/nn303907r} {\bibfield  {journal} {\bibinfo  {journal} {ACS\ Nano}\
+  }\textbf {\bibinfo {volume} {6}},\ \bibinfo {pages} {10156--10167} (\bibinfo
+  {year} {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Germanis}\ \emph {et~al.}(2025)\citenamefont
+  {Germanis}, \citenamefont {Chen}, \citenamefont {Dost}, \citenamefont
+  {Hallett}, \citenamefont {Clarke}, \citenamefont {Patil}, \citenamefont
+  {Skolnick}, \citenamefont {Wilson}, \citenamefont {Siampour},\ and\
+  \citenamefont {Fox}}]{GCD2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Germanis}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Chen}},
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Dost}}, \bibinfo {author}
+  {\bibfnamefont {D.~J.}\ \bibnamefont {Hallett}}, \bibinfo {author}
+  {\bibfnamefont {E.}~\bibnamefont {Clarke}}, \bibinfo {author} {\bibfnamefont
+  {P.~K.}\ \bibnamefont {Patil}}, \bibinfo {author} {\bibfnamefont {M.~S.}\
+  \bibnamefont {Skolnick}}, \bibinfo {author} {\bibfnamefont {L.~R.}\
+  \bibnamefont {Wilson}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Siampour}}, \ and\ \bibinfo {author} {\bibfnamefont {A.~M.}\ \bibnamefont
+  {Fox}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Waveguide
+  excitation and spin pumping of chirally coupled quantum dots},}\ }\href
+  {\doibase 10.1364/OPTICA.569882} {\bibfield  {journal} {\bibinfo  {journal}
+  {Optica}\ }\textbf {\bibinfo {volume} {12}},\ \bibinfo {pages} {1689--1696}
+  (\bibinfo {year} {2025})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Akerboom}\ \emph {et~al.}(2024)\citenamefont
+  {Akerboom}, \citenamefont {{Di Giulio}}, \citenamefont {Schilder},
+  \citenamefont {{Garc\'{\i}a de Abajo}},\ and\ \citenamefont
+  {Polman}}]{paper432}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Akerboom}}, \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {{Di
+  Giulio}}}, \bibinfo {author} {\bibfnamefont {N.~J.}\ \bibnamefont
+  {Schilder}}, \bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont
+  {{Garc\'{\i}a de Abajo}}}, \ and\ \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Polman}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Free electron--plasmon coupling strength and near-field retrieval through
+  electron-energy-dependent cathodoluminescence spectroscopy},}\ }\href
+  {\doibase 10.1021/acsnano.3c12972} {\bibfield  {journal} {\bibinfo  {journal}
+  {ACS\ Nano}\ }\textbf {\bibinfo {volume} {18}},\ \bibinfo {pages}
+  {13560--13567} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Egerton}(2005)}]{E2005}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~F.}\ \bibnamefont
+  {Egerton}},\ }\href {\doibase 10.1007/b136495} {\emph {\bibinfo {title}
+  {Physical Principles of Electron Microscopy: An Introduction to {TEM}, {SEM},
+  and {AEM}}}}\ (\bibinfo  {publisher} {Springer},\ \bibinfo {address} {New
+  York},\ \bibinfo {year} {2005})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Prelat}\ \emph {et~al.}(2026)\citenamefont {Prelat},
+  \citenamefont {Abdullah}, \citenamefont {Velasco},\ and\ \citenamefont
+  {{Garc\'{\i}a de Abajo}}}]{PAV2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Prelat}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Abdullah}},
+  \bibinfo {author} {\bibfnamefont {C.~I.}\ \bibnamefont {Velasco}}, \ and\
+  \bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont {{Garc\'{\i}a de
+  Abajo}}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Order-unity
+  free-electron coupling to guided optical modes in the multiphoton regime},}\
+  }\href {\doibase 10.1103/hs7j-cnf9} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys.\ Rev.\ B}\ \bibinfo {pages} {(in press)}} (\bibinfo
+  {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Velasco}\ and\ \citenamefont {{Garc\'{\i}a de
+  Abajo}}(2026)}]{paper455}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~I.}\ \bibnamefont
+  {Velasco}}\ and\ \bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont
+  {{Garc\'{\i}a de Abajo}}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Quantum sensing and metrology with free electrons},}\ }\href {\doibase
+  10.1038/s41467-025-67585-9} {\bibfield  {journal} {\bibinfo  {journal} {Nat.\
+  Commun.}\ }\textbf {\bibinfo {volume} {17}},\ \bibinfo {pages} {868}
+  (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{EPA()}]{EPAPSWGatom}%
+  \BibitemOpen
+  \href@noop {} {}\bibinfo {note} {See Supplemental Material at
+  \url{https://link.aps.org/supplemental/10.1103/33xl-th1z} for a detailed,
+  self-contained description of the theoretical formalism, including the
+  derivation of the electron-induced field, the calculation of guided modes and
+  electron trajectories, and the evaluation of particle absorption, which
+  includes
+  Refs.~\cite{paper047,paper385,J1999,AS1972,F1993,paper194,paper235}.}\BibitemShut
+  {Stop}%
+\bibitem [{\citenamefont {Green}(2008)}]{G2008}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~A.}\ \bibnamefont
+  {Green}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Self-consistent
+  optical parameters of intrinsic silicon at {300\,K} including temperature
+  coefficients},}\ }\href {\doibase 10.1016/j.solmat.2008.06.009} {\bibfield
+  {journal} {\bibinfo  {journal} {Sol.\ Energy\ Mater.\ Sol.\ Cells}\ }\textbf
+  {\bibinfo {volume} {92}},\ \bibinfo {pages} {1305--1310} (\bibinfo {year}
+  {2008})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cadiz}\ \emph {et~al.}(2017)\citenamefont {Cadiz},
+  \citenamefont {Courtade}, \citenamefont {Robert}, \citenamefont {Wang},
+  \citenamefont {Shen}, \citenamefont {Cai}, \citenamefont {Taniguchi},
+  \citenamefont {Watanabe}, \citenamefont {Carrere}, \citenamefont {Lagarde},
+  \citenamefont {Manca}, \citenamefont {Amand}, \citenamefont {Renucci},
+  \citenamefont {Tongay}, \citenamefont {Marie},\ and\ \citenamefont
+  {Urbaszek}}]{CCR2017}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Cadiz}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Courtade}},
+  \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Robert}}, \bibinfo
+  {author} {\bibfnamefont {G.}~\bibnamefont {Wang}}, \bibinfo {author}
+  {\bibfnamefont {Y.}~\bibnamefont {Shen}}, \bibinfo {author} {\bibfnamefont
+  {H.}~\bibnamefont {Cai}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Taniguchi}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Watanabe}},
+  \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Carrere}}, \bibinfo
+  {author} {\bibfnamefont {D.}~\bibnamefont {Lagarde}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Manca}}, \bibinfo {author} {\bibfnamefont
+  {T.}~\bibnamefont {Amand}}, \bibinfo {author} {\bibfnamefont
+  {P.}~\bibnamefont {Renucci}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Tongay}}, \bibinfo {author} {\bibfnamefont
+  {X.}~\bibnamefont {Marie}}, \ and\ \bibinfo {author} {\bibfnamefont
+  {B.}~\bibnamefont {Urbaszek}},\ }\bibfield  {title} {\enquote {\bibinfo
+  {title} {Excitonic linewidth approaching the homogeneous limit in
+  {MoS$_2$}-based van der {W}aals heterostructures},}\ }\href {\doibase
+  10.1103/PhysRevX.7.021026} {\bibfield  {journal} {\bibinfo  {journal} {Phys.\
+  Rev.\ X}\ }\textbf {\bibinfo {volume} {7}},\ \bibinfo {pages} {021026}
+  (\bibinfo {year} {2017})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Aharonovich}\ \emph {et~al.}(2016)\citenamefont
+  {Aharonovich}, \citenamefont {Englund},\ and\ \citenamefont
+  {Toth}}]{AET2016}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Aharonovich}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Englund}}, \ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Toth}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Solid-state
+  single-photon emitters},}\ }\href {\doibase 10.1038/nphoton.2016.186}
+  {\bibfield  {journal} {\bibinfo  {journal} {Nat.\ Photonics}\ }\textbf
+  {\bibinfo {volume} {10}},\ \bibinfo {pages} {631--641} (\bibinfo {year}
+  {2016})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Pedersen}\ \emph {et~al.}(2020)\citenamefont
+  {Pedersen}, \citenamefont {Wang}, \citenamefont {Olesen}, \citenamefont
+  {Scholz}, \citenamefont {Wieck}, \citenamefont {Ludwig}, \citenamefont
+  {L\"obl}, \citenamefont {Warburton}, \citenamefont {Midolo}, \citenamefont
+  {Uppu},\ and\ \citenamefont {Lodahl}}]{PWO2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.~T.}\ \bibnamefont
+  {Pedersen}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Wang}},
+  \bibinfo {author} {\bibfnamefont {C.~T.}\ \bibnamefont {Olesen}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Scholz}}, \bibinfo {author}
+  {\bibfnamefont {A.~D.}\ \bibnamefont {Wieck}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Ludwig}}, \bibinfo {author} {\bibfnamefont
+  {M.~C.}\ \bibnamefont {L\"obl}}, \bibinfo {author} {\bibfnamefont {R.~J.}\
+  \bibnamefont {Warburton}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Midolo}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Uppu}}, \ and\
+  \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Lodahl}},\ }\bibfield
+  {title} {\enquote {\bibinfo {title} {Near transform-limited quantum dot
+  linewidths in a broadband photonic crystal waveguide},}\ }\href {\doibase
+  10.1021/acsphotonics.0c00758} {\bibfield  {journal} {\bibinfo  {journal}
+  {ACS\ Photonics}\ }\textbf {\bibinfo {volume} {7}},\ \bibinfo {pages}
+  {2343--2349} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Vetsch}\ \emph {et~al.}(2010)\citenamefont {Vetsch},
+  \citenamefont {Reitz}, \citenamefont {Sagu\'e}, \citenamefont {Schmidt},
+  \citenamefont {Dawkins},\ and\ \citenamefont {Rauschenbeutel}}]{VRS2010}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Vetsch}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Reitz}},
+  \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Sagu\'e}}, \bibinfo
+  {author} {\bibfnamefont {R.}~\bibnamefont {Schmidt}}, \bibinfo {author}
+  {\bibfnamefont {S.~T.}\ \bibnamefont {Dawkins}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Rauschenbeutel}},\ }\bibfield  {title}
+  {\enquote {\bibinfo {title} {Optical interface created by laser-cooled atoms
+  trapped in the evanescent field surrounding an optical nanofiber},}\ }\href
+  {\doibase 10.1103/PhysRevLett.104.203603} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys.\ Rev.\ Lett.}\ }\textbf {\bibinfo {volume} {104}},\ \bibinfo
+  {pages} {203603} (\bibinfo {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Klimov}\ and\ \citenamefont {Ducloy}(2004)}]{KD2002}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.~V.}\ \bibnamefont
+  {Klimov}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Ducloy}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Spontaneous
+  emission rate of an excited atom placed near a nanofiber},}\ }\href {\doibase
+  10.1103/PhysRevA.69.013812} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys.\ Rev.\ A}\ }\textbf {\bibinfo {volume} {69}},\ \bibinfo {pages}
+  {013812} (\bibinfo {year} {2004})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Caldwell}\ \emph {et~al.}(2014)\citenamefont
+  {Caldwell}, \citenamefont {Kretinin}, \citenamefont {Chen}, \citenamefont
+  {Giannini}, \citenamefont {Fogler}, \citenamefont {Francescato},
+  \citenamefont {Ellis}, \citenamefont {Tischler}, \citenamefont {Woods},
+  \citenamefont {Giles}, \citenamefont {Hong}, \citenamefont {Watanabe},
+  \citenamefont {Taniguchi}, \citenamefont {Maier},\ and\ \citenamefont
+  {Novoselov}}]{CKC2014}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~D.}\ \bibnamefont
+  {Caldwell}}, \bibinfo {author} {\bibfnamefont {A.~V.}\ \bibnamefont
+  {Kretinin}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Chen}},
+  \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Giannini}}, \bibinfo
+  {author} {\bibfnamefont {M.~M.}\ \bibnamefont {Fogler}}, \bibinfo {author}
+  {\bibfnamefont {Y.}~\bibnamefont {Francescato}}, \bibinfo {author}
+  {\bibfnamefont {C.~T.}\ \bibnamefont {Ellis}}, \bibinfo {author}
+  {\bibfnamefont {J.~G.}\ \bibnamefont {Tischler}}, \bibinfo {author}
+  {\bibfnamefont {C.~R.}\ \bibnamefont {Woods}}, \bibinfo {author}
+  {\bibfnamefont {A.~J.}\ \bibnamefont {Giles}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Hong}}, \bibinfo {author} {\bibfnamefont
+  {K.}~\bibnamefont {Watanabe}}, \bibinfo {author} {\bibfnamefont
+  {T.}~\bibnamefont {Taniguchi}}, \bibinfo {author} {\bibfnamefont {S.~A.}\
+  \bibnamefont {Maier}}, \ and\ \bibinfo {author} {\bibfnamefont {K.~S.}\
+  \bibnamefont {Novoselov}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Sub-diffractional volume-confined polaritons in the natural hyperbolic
+  material hexagonal boron nitride},}\ }\href {\doibase 10.1038/ncomms6221}
+  {\bibfield  {journal} {\bibinfo  {journal} {Nat.\ Commun.}\ }\textbf
+  {\bibinfo {volume} {5}},\ \bibinfo {pages} {5221} (\bibinfo {year}
+  {2014})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Caldwell}\ \emph {et~al.}(2015)\citenamefont
+  {Caldwell}, \citenamefont {Lindsay}, \citenamefont {Giannini}, \citenamefont
+  {Vurgaftman}, \citenamefont {Reinecke}, \citenamefont {Maier},\ and\
+  \citenamefont {Glembocki}}]{CLG2015}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~D.}\ \bibnamefont
+  {Caldwell}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Lindsay}},
+  \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Giannini}}, \bibinfo
+  {author} {\bibfnamefont {I.}~\bibnamefont {Vurgaftman}}, \bibinfo {author}
+  {\bibfnamefont {T.~L.}\ \bibnamefont {Reinecke}}, \bibinfo {author}
+  {\bibfnamefont {S.~A.}\ \bibnamefont {Maier}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {O.~J.}\ \bibnamefont {Glembocki}},\ }\bibfield  {title}
+  {\enquote {\bibinfo {title} {Low-loss, infrared and terahertz nanophotonics
+  using surface phonon polaritons},}\ }\href {\doibase
+  10.1515/nanoph-2014-0003} {\bibfield  {journal} {\bibinfo  {journal}
+  {Nanophotonics}\ }\textbf {\bibinfo {volume} {4}},\ \bibinfo {pages} {44--68}
+  (\bibinfo {year} {2015})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Li}\ \emph {et~al.}(2020)\citenamefont {Li},
+  \citenamefont {Qi}, \citenamefont {Shi}, \citenamefont {Li},\ and\
+  \citenamefont {Gao}}]{LQS2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Li}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Qi}}, \bibinfo
+  {author} {\bibfnamefont {R.}~\bibnamefont {Shi}}, \bibinfo {author}
+  {\bibfnamefont {N.}~\bibnamefont {Li}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {P.}~\bibnamefont {Gao}},\ }\bibfield  {title} {\enquote
+  {\bibinfo {title} {Manipulation of surface phonon polaritons in {SiC}
+  nanorods},}\ }\href {\doibase 10.1016/j.scib.2020.02.026} {\bibfield
+  {journal} {\bibinfo  {journal} {Sci.\ Bull.}\ }\textbf {\bibinfo {volume}
+  {65}},\ \bibinfo {pages} {820--826} (\bibinfo {year} {2020})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Shen}\ and\ \citenamefont {Fan}(2005)}]{SF2005}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.-T.}\ \bibnamefont
+  {Shen}}\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Fan}},\
+  }\bibfield  {title} {\enquote {\bibinfo {title} {Coherent single photon
+  transport in a one-dimensional waveguide coupled with superconducting quantum
+  bits},}\ }\href {\doibase 10.1103/PhysRevLett.95.213001} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys.\ Rev.\ Lett.}\ }\textbf {\bibinfo
+  {volume} {95}},\ \bibinfo {pages} {213001} (\bibinfo {year}
+  {2005})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Garc\'{\i}a de Abajo}}\ \emph
+  {et~al.}(2003)\citenamefont {{Garc\'{\i}a de Abajo}}, \citenamefont
+  {Rivacoba}, \citenamefont {Zabala},\ and\ \citenamefont
+  {Echenique}}]{paper047}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont
+  {{Garc\'{\i}a de Abajo}}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Rivacoba}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Zabala}}, \
+  and\ \bibinfo {author} {\bibfnamefont {P.~M.}\ \bibnamefont {Echenique}},\
+  }\bibfield  {title} {\enquote {\bibinfo {title} {Electron energy loss
+  spectroscopy {a}s a probe of two-dimensional photonic crystals},}\ }\href
+  {\doibase 10.1103/PhysRevB.68.205105} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys.\ Rev.\ B}\ }\textbf {\bibinfo {volume} {68}},\ \bibinfo
+  {pages} {205105} (\bibinfo {year} {2003})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Rodr{\'\i}guez Echarri}}\ \emph
+  {et~al.}(2022)\citenamefont {{Rodr{\'\i}guez Echarri}}, \citenamefont {Cox},\
+  and\ \citenamefont {{Garc\'{\i}a de Abajo}}}]{paper385}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {{Rodr{\'\i}guez Echarri}}}, \bibinfo {author} {\bibfnamefont {J.~D.}\
+  \bibnamefont {Cox}}, \ and\ \bibinfo {author} {\bibfnamefont {F.~J.}\
+  \bibnamefont {{Garc\'{\i}a de Abajo}}},\ }\bibfield  {title} {\enquote
+  {\bibinfo {title} {Direct generation of entangled photon pairs in nonlinear
+  optical waveguides},}\ }\href {\doibase 10.1515/nanoph-2021-0736} {\bibfield
+  {journal} {\bibinfo  {journal} {Nanophotonics}\ }\textbf {\bibinfo {volume}
+  {11}},\ \bibinfo {pages} {1021--1032} (\bibinfo {year} {2022})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Jackson}(1999)}]{J1999}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~D.}\ \bibnamefont
+  {Jackson}},\ }\href@noop {} {\emph {\bibinfo {title} {Classical
+  Electrodynamics}}},\ \bibinfo {edition} {3rd}\ ed.\ (\bibinfo  {publisher}
+  {Wiley},\ \bibinfo {address} {New York},\ \bibinfo {year} {1999})\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Abramowitz}\ and\ \citenamefont
+  {Stegun}(1972)}]{AS1972}%
+  \BibitemOpen
+  \bibinfo {editor} {\bibfnamefont {M.}~\bibnamefont {Abramowitz}}\ and\
+  \bibinfo {editor} {\bibfnamefont {I.~A.}\ \bibnamefont {Stegun}},\ eds.,\
+  \href@noop {} {\emph {\bibinfo {title} {Handbook of Mathematical
+  Functions}}}\ (\bibinfo  {publisher} {Dover},\ \bibinfo {address} {New
+  York},\ \bibinfo {year} {1972})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ford}(1993)}]{F1993}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~H.}\ \bibnamefont
+  {Ford}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Electromagnetic
+  vacuum fluctuations and electron coherence},}\ }\href {\doibase
+  10.1103/PhysRevD.47.5571} {\bibfield  {journal} {\bibinfo  {journal} {Phys.\
+  Rev.\ D}\ }\textbf {\bibinfo {volume} {47}},\ \bibinfo {pages} {5571--5580}
+  (\bibinfo {year} {1993})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Thongrattanasiri}\ \emph {et~al.}(2012)\citenamefont
+  {Thongrattanasiri}, \citenamefont {Silveiro},\ and\ \citenamefont
+  {{Garc\'{\i}a de Abajo}}}]{paper194}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Thongrattanasiri}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Silveiro}}, \ and\ \bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont
+  {{Garc\'{\i}a de Abajo}}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Plasmons in electrostatically doped graphene},}\ }\href {\doibase
+  10.1063/1.4714688} {\bibfield  {journal} {\bibinfo  {journal} {Appl.\ Phys.\
+  Lett.}\ }\textbf {\bibinfo {volume} {100}},\ \bibinfo {pages} {201105}
+  (\bibinfo {year} {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Garc\'{\i}a de Abajo}}(2014)}]{paper235}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont
+  {{Garc\'{\i}a de Abajo}}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Graphene plasmonics: challenges and opportunities},}\ }\href {\doibase
+  10.1021/ph400147y} {\bibfield  {journal} {\bibinfo  {journal} {ACS\
+  Photonics}\ }\textbf {\bibinfo {volume} {1}},\ \bibinfo {pages} {135--152}
+  (\bibinfo {year} {2014})}\BibitemShut {NoStop}%
+\end{thebibliography}%
+
+\end{document}

@@ -1,0 +1,576 @@
+\documentclass[pra,aps,nopacs,superscriptaddress,nofootinbib,longbibliography,notitlepage]{revtex4-1} %---APS---
+
+%--- common packages --------------------------------------
+\usepackage{amsmath}  \usepackage{amssymb}  \usepackage{amsfonts}  \usepackage{bm}  \usepackage{bbm}   \usepackage{braket}  \usepackage{color}  \usepackage{comment}  \usepackage{dcolumn}  \usepackage{enumerate}  \usepackage{epsfig}  \usepackage{gensymb}  \usepackage{graphicx}  \usepackage{indentfirst}  \usepackage{lmodern}  \usepackage{mathrsfs}  \usepackage{mathtools}  \usepackage{psfrag}  \usepackage{pst-all}  \usepackage{soul}    \usepackage{xcolor}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+
+% --- definitions: math/physical constants/symbols --------
+\def\ii{{\rm i}}  \def\ee{{\rm e}}
+\def\me{m_{\rm e}}  \def\kB{{k_{\rm B}}}
+\def\Ree{{\rm Re}}  \def\Imm{{\rm Im}}
+% --- definitions: spatial/momentum vectors, etc. ---------
+\def\Ab{{\bf A}}  \def\ab{{\bf a}}  \def\Bb{{\bf B}}  \def\bb{{\bf b}}  \def\Eb{{\bf E}}  \def\eb{{\bf e}}  \def\Fb{{\bf F}}  \def\fb{{\bf f}}  \def\Gb{{\bf G}}  \def\gb{{\bf g}}  \def\Hb{{\bf H}}  \def\hb{{\bf h}}  \def\Jb{{\bf J}}  \def\jb{{\bf j}}  \def\Kb{{\bf K}}  \def\kb{{\bf k}}  \def\Mb{{\bf M}}  \def\mb{{\bf m}}  \def\Pb{{\bf P}}  \def\pb{{\bf p}}  \def\Qb{{\bf Q}}  \def\qb{{\bf q}}  \def\Rb{{\bf R}}  \def\rb{{\bf r}}  \def\Sb{{\bf S}}  \def\ub{{\bf u}}  \def\vb{{\bf v}} %--- bold vectors
+\def\xx{\hat{\bf x}}  \def\yy{\hat{\bf y}}  \def\zz{\hat{\bf z}}  \def\nn{\hat{\bf n}}  \def\rr{\hat{\bf r}}  \def\nn{\hat{\bf n}}  \def\eh{\hat{\bf e}}  \def\RR{\hat{\bf R}}  \def\ff{\hat{\bf \varphi}}
+\def\kpar{k_\parallel}  \def\kparb{{\bf k}_\parallel} %--- unit vectors    
+% --- definitions: common physics variables ---------------
+\def\rp{r_{p}}  \def\rs{r_{s}} %--- Fresnel's coefficients
+\def\EF{{E_{F}}}  \def\vF{v_{F}}  \def\kF{{k_{F}}} %--- Fermi energy, etc.
+\def\lamp{\lambda_{p}}  \def\Lp{L_{p}}  \def\kp{k_{p}}  \def\wp{\omega_{p}}  \def\wbulk{\omega_{\rm bulk}} %--- plasmons
+\def\epsilonh{\epsilon_{h}}  \def\epsilonm{\epsilon_{m}}  \def\epsilonbar{\bar{\epsilon}} %--- permittivity
+% --- definitions: editing --------------------------------
+\def\blue{\color{blue}}  \def\red{\color{red}}  \def\green{\color{green!50!black}}  \def\xxx{{\color{red} xxx\,}}
+% --- definitions: specific for this paper ----------------
+\def\p{{\rm p}}  \def\s{{\rm s}} \def\d{{d}}
+\def\win{\omega_{\rm in}} \def\wout{\omega_{\rm out}}
+\def\tildwout{\tilde{\omega}_{\rm out}}
+\def\tildwin{\tilde{\omega}_{\rm in}}
+\def\dd{{\bf d}}
+\def\we{\omega_{e}}
+\newcommand*{\hham}{\hat{\mathcal{H}}}
+\newcommand*{\opA}{\hat{\mathcal{A}}}\newcommand*{\opU}{\hat{\mathcal{U}}}
+
+\def\h{{h}}
+\def\e{{e}}
+
+\newcommand{\ed}[1]{\textcolor{orange!70!black}{\small\textsf{\textsuperscript{\textsc{\textsf{\MakeLowercase{ED}}}}[#1]}}}
+
+\def\bibsection{\section*{\refname}} %---SI---arxiv
+
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue,hyperindex,driverfallback=dvipdfm]{hyperref}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+% --- document format -------------------------------------
+\begin{document} %---APS---SI---arxiv
+\renewcommand{\thefigure}{S\arabic{figure}} %---SI
+\renewcommand{\theequation}{S\arabic{equation}} %---SI
+\renewcommand{\thetable}{S\arabic{table}} %---SI
+\renewcommand{\thesection}{S\arabic{section}} %---SI
+\renewcommand{\thepage}{S\arabic{page}} %---SI
+\def\bibsection{\section*{\refname}} %---SI---arxiv
+
+% =========================================================
+\title{Waveguide-Mediated Enhancement of Free-Electron Coupling to Nanoscale Absorbers
+\\{\color{gray} \small -- SUPPLEMENTAL MATERIAL --} %---SI
+}
+
+% --- APS,SI,arxiv affiliations ---------------------------
+\author{Leila~Prelat}
+\affiliation{ICFO-Institut de Ciencies Fotoniques, The Barcelona Institute of Science and Technology, 08860 Castelldefels (Barcelona), Spain}
+\author{F.~Javier~Garc\'{\i}a~de~Abajo}
+\email{javier.garciadeabajo@nanophotonics.es}
+\affiliation{ICFO-Institut de Ciencies Fotoniques, The Barcelona Institute of Science and Technology, 08860 Castelldefels (Barcelona), Spain}
+\affiliation{ICREA-Instituci\'o Catalana de Recerca i Estudis Avan\c{c}ats, Passeig Llu\'{\i}s Companys 23, 08010 Barcelona, Spain}
+
+\date{\today} %---APS---arxiv
+%\begin{abstract}
+%\end{abstract}
+% --- document format -------------------------------------
+\maketitle %---APS---OSA---SI---arxiv
+\tableofcontents
+
+% =========================================================
+\section{Cylindrical-wave expansion of the field produced by a free electron}
+\label{sec_ext_field_dipole}
+
+Following Refs.~\cite{paper047,paper385}, we derive the electric field produced by an electron moving in vacuum along the straight-line trajectory $\rb_{e}(t)=(R_0,0,vt)$ with constant velocity vector $\vb$. We are interested in expanding such a field in terms of cylindrical waves. The current density associated with the electron can then be written as $\jb(\rb,t)=-e\vb\delta[\rb-\rb_{e}(t)]$, where $e$ is the elementary charge. In the frequency domain, the corresponding external electric field reads \cite{J1999}
+\begin{align} \label{eq_Eext_general_dipole} %--
+\Eb^{\rm ext}(\rb,\omega)=\dfrac{\ii }{\omega}\left(k^2\mathcal{I}+\nabla\otimes\nabla\right)\cdot\int d^{3}\rb'\;\dfrac{\ee^{\ii k|\rb-\rb'|}}{|\rb-\rb'|}\,\jb(\rb',\omega), 
+\end{align}
+where $\mathcal{I}$ is the $3\times3$ identity tensor, $k=\omega/c$ is the light wave vector in free space, we use the notation $\rb = \Rb+z\,\zz$ with $\Rb=(x,y)$, and the gradient operator $\nabla$ acts on $\rb$. The frequency-domain current density, defined as $\jb(\rb,\omega)=\int dt\,\ee^{\ii \omega t}\,\jb(\rb,t)$, takes the form
+\begin{align} \label{eq_current_dipole_GT} %--
+\jb(\rb,\omega)=-e\,\delta(\Rb-\Rb_0)\,\ee^{\ii\omega z/v}\zz.
+\end{align}
+Inserting Eq.~(\ref{eq_current_dipole_GT}) into Eq.~(\ref{eq_Eext_general_dipole}) and carrying out the $\rb'$ integral, we obtain the external electric field 
+\begin{align} \label{eq_Eext_general3_GT} %--
+\Eb^{\rm ext}(\rb,\omega)=\dfrac{\pi e}{\omega}\big[k^2\zz+(\ii\omega/v)\nabla\big]\left[\ee^{\ii\omega z/v} H^{(1)}_0(Q_0|\Rb-\Rb_0|)\right], 
+\end{align}
+where we have used the identity $\int dz'\,\ee^{\ii\omega z'/v}\,\ee^{\ii k|\rb-\rb'|}/|\rb-\rb'|=\ii\pi\,\ee^{\ii\omega z/v}H^{(1)}_0(Q_0|\Rb-\Rb_0|)$ with $Q_0=\sqrt{k^2-\omega^2/v^2+\ii0^+}$ denoting the transverse wave vector and the square root is taken to yield ${\rm Im}\{Q_0\}>0$. 
+
+In cylindrical coordinates, we separate the dependence on $\Rb=R\,(\cos\phi,\sin\phi)$ and $\Rb_0=R_0\,(\cos\phi_0,\sin\phi_0)$ by applying Graf’s theorem (Eq.~9.1.79 in Ref.~\cite{AS1972}),
+\begin{align} \label{eq_aux_H} %--
+H^{(1)}_0(Q_0|\Rb-\Rb_0|)=\sum_{m=-\infty}^\infty J_m (Q_0R_<)\,H^{(1)}_m(Q_0R_>)\,\ee^{\ii m (\phi-\phi_0)},
+\end{align}
+with $R_>={\rm max}\{R,R_0\}$ and $R_<={\rm min}\{R,R_0\}$. Here, $J_m$ is the $m$-th order Bessel function and $H^{(1)}_m$ is the $m$-th order Hankel function of the first kind. Equation~(\ref{eq_aux_H}) allows us to naturally separate the field into $R<R_0$ and $R>R_0$ regions as 
+\begin{align} \label{Eext} %--
+\Eb^{\rm ext}(\rb,\omega) &= \sum_{m} 
+\begin{cases}
+N^{H}_{m}(\Rb_0)\,\Eb^{J}_{0,(\omega/v) m {p}}(\rb), & R<R_0, \\ \\
+N^{J}_{m}(\Rb_0)\,\Eb^{H}_{0,(\omega/v) m {p}}(\rb), & R>R_0,
+\end{cases}
+\end{align}
+where
+\begin{align} \label{eq_coeff_dipole} %--
+N^\xi_m(\Rb_0)=\dfrac{\pi eQ_0}{c}\xi_m(Q_0R_0)\,\ee^{-\ii m\phi_0},
+\end{align}
+we set $\xi_m=J_m$ and $H^{(1)}_m$ for $\xi=J$ and $H$, respectively, and we introduce a basis set of cylindrical waves, classified for a given longitudinal wave vector $q$ and azimuthal number $m$ into two subsets with different polarizations \cite{paper047}. Namely, p-polarized (transverse magnetic, TM) waves are given by
+\begin{subequations} \label{eq_EJ_general} %--
+\begin{align} \label{eq_EJ_polp} %--
+\Eb^{\xi}_{j,qm\text{p}}(\rb)=\dfrac{q}{k_j}\Big[\dfrac{Q_{j}}{q} \xi_m(Q_{j}R)\,\zz+\ii\xi'_m(Q_{j}R)\,\RR-\dfrac{m}{Q_{j}R}\xi_m(Q_{j}R)\,\boldsymbol{\hat{\phi}}\Big]\ee^{\ii qz}\,\ee^{\ii m\phi},
+\end{align}
+while s-polarized (transverse electric, TE) waves are defined as
+\begin{align} \label{eq_EJ_pols} %--
+\Eb^{\xi}_{j,qm\text{s}}(\rb)=\Big[\dfrac{\ii m}{Q_{j} R}\xi_m(Q_{j}R)\,\RR -\xi'_m(Q_{j}R)\,\boldsymbol{\hat{\phi}}\Big] \ee^{\ii qz}\,\ee^{\ii m\phi}.
+\end{align}
+Here, the index $j$ indicates the medium in which the waves propagate. In this work, we use $j=0$ to denote free space and $j=1$ to refer to a homogeneous dielectric, such as the waveguide discussed below. The transverse wave-vector component in medium $j$ is $Q_j=\sqrt{k_j^2-q^2+\ii0^+}$ with $k_j=\sqrt{\epsilon_j}\,\omega/c$, with the sign of the square root taken such that $\Imm\{Q_j\}>0$. We set the permittivity to $\epsilon_1=\epsilon$ inside the dielectric and $\epsilon_0=1$ in vacuum. In Eqs.~(\ref{eq_EJ_general}), the primes indicate derivatives with respect to the argument of the corresponding function. The two polarization sets are related through the identity
+\end{subequations}
+\begin{align} \label{eq_E_polarization} %--
+\Eb^{\xi}_{j,qm\sigma}=\dfrac{1}{k_j} \nabla\times \Eb^{\xi}_{j,qm\bar{\sigma}},
+\end{align}
+where $\bar{\sigma}\neq\sigma$ (i.e., $\bar{\sigma}=${s} and $\sigma=${p}, or $\bar{\sigma}=${p} and $\sigma=${s}).
+
+% --- Figure S1 -------------------------------------------
+\begin{figure}%[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{FigS1.pdf}
+\caption{{\bf Free-electron coupling to a guided mode.} Schemes of an electron with parallel velocity component $\vb$ passing outside a cylindrical waveguide of radius $a$ and permittivity $\epsilon$ for \textbf{(a)} a straight-line trajectory parallel to the waveguide at a fixed distance $b$ from its surface, and \textbf{(b)} a bent trajectory with grazing incidence angle $\theta$, resulting from the interaction with the repulsive potential established by gating the waveguide to a voltage $-V_0$ relative to a planar gate. In the bent-trajectory scenario, the electron reaches a minimum distance $b$ to the waveguide. In both panels, the electron induces an electric field $\Eb^{\rm ind}(\rb,t)$.}
+\label{FigS1}
+\end{figure}
+
+% =========================================================
+\section{Field induced by an electron moving parallel to a cylindrical waveguide}
+\label{sec_scattered_field_dipole}
+
+We consider the system sketched in Fig.~\ref{FigS1}(a), consisting of a homogeneous cylindrical waveguide of radius $a$ and relative permittivity $\epsilon$, together with an electron traveling outside and parallel to the waveguide. To calculate the field induced by the moving electron, we evaluate Eq.~(\ref{Eext}) at $R=a$ (the waveguide surface), which is smaller than $R_0=a+b$ (the radial beam position), so the external field is expanded in regular cylindrical waves $\Eb^{J}_{0,qm\sigma}$ with coefficients $N_m^H(\Rb_0)$. Each of these waves is transmitted and reflected into $\Eb^{J}_{1,qm\sigma}$ and $\Eb^{H}_{0,qm\sigma}$ waves inside the dielectric and the surrounding vacuum, respectively. Although $q$ and $m$ are conserved during such a scattering event at the waveguide surface due to translational invariance and axial symmetry, respectively, the incident polarization is not maintained (i.e., we can have $\sigma'\neq\sigma$). Employing the transmission and reflection coefficients $A_{qm\sigma\sigma'}$ and $r_{qm\sigma \sigma'}$ for outgoing and incident polarizations $\sigma$ and $\sigma'$, respectively (see derivation in Sec.~\ref{sec_scattering_coeff}), we can thus write the induced field as
+\begin{align} \label{eq_Eind_scattering} %--
+\Eb^{\rm ind}(\rb,\omega)   &=  
+\sum_{m,\,\sigma}   N^H_m(\Rb_0)
+\begin{cases} 
+     A_{qm\sigma\p} \, \Eb^{J}_{1,qm\sigma} (\rb)   , & R< a, \\ \\
+     r_{qm\sigma\p} \, \Eb^{H}_{0,qm\sigma}  (\rb)  , & R>a,
+\end{cases}
+\end{align}
+where the expansion coefficients $N^H_m(\Rb_0)$ are those in Eq.~\eqref{eq_coeff_dipole}, while $ \Eb^\xi_{j,qm\sigma}(\rb)$ are the cylindrical waves defined in Eqs.~\eqref{eq_EJ_general}. Here, the field inside the cylinder refers to the transmitted field, whereas outside it denotes the scattered field.
+
+Alternatively, the induced field can be derived from the induced Green tensor $\mathcal{G}^{\rm ind}(\rb,\rb',\omega)$ and the external current density $\jb(\rb,\omega)$ \cite{paper149}. We define $\mathcal{G}^{\rm ind}(\rb,\rb',\omega)$ in such a way that $\mathcal{G}^{\rm ind}(\rb,\rb',\omega)\cdot\pb$ gives the electric field induced at $\rb$ by a dipole $\pb$ placed at $\rb'$ and oscillating with frequency $\omega$. We also define the two-dimensional (2D) momentum-resolved Green tensor $\mathcal{G}^{\rm ind}_{\rm 2D}(\Rb,\Rb',q,\omega)$ for a system with translational invariance along $z$ (such as our cylindrical waveguide) according to
+\begin{align} \label{eq_aux_GreenTensor2D} %--
+\mathcal{G}^{\rm ind}(\rb,\rb',\omega) =\int_{-\infty}^\infty \dfrac{dq}{2\pi}  \, \mathcal{G}^{\rm ind}_{\rm 2D}(\Rb,\Rb',q,\omega)\,\ee^{\ii q(z-z')},
+\end{align}
+where $q$ represents the wave vector along $z$. The induced field can then be written
+\begin{align} \label{eq_Eind_q_resolved} %--
+\Eb^{\rm ind}(\rb,\omega)=\dfrac{\ii}{\omega}\int d^3\rb' \int\frac{dq}{2\pi}\, \ee^{\ii q(z-z')} \mathcal{G}^{\rm ind}_{\rm 2D}(\Rb,\Rb',q,\omega) \cdot \jb(\rb',\omega).
+\end{align}
+For a straight-line electron trajectory with constant impact parameter $\Rb'=(R_0,0)$, the current density is given by Eq.~\eqref{eq_current_dipole_GT}, so Eq.~\eqref{eq_Eind_q_resolved} reduces to 
+\begin{align} \label{eq_Eelectron_aux2} %--
+&\Eb^{\rm ind}(\rb,\omega)=-\dfrac{\ii e}{\omega}\int \dfrac{dq}{2\pi} \int dz'\, \ee^{\ii qz-\ii(q-\omega/v)z'}\, \mathcal{G}^{\rm ind}_{\rm 2D}[\Rb,(R_0,0),q,\omega]\cdot\zz. 
+\end{align}
+Integrating over $z'$ yields $2\pi\delta(q-\omega/v)$, which imposes $q=\omega/v$ (phase-matching condition) and reduces the induced field to
+\begin{align} \label{eq_Eelectron_aux3} %--
+\Eb^{\rm ind}(\rb,\omega)&= -\dfrac{\ii e}{\omega}\, \ee^{\ii \omega z/v}\, \mathcal{G}^{\rm ind}_{\rm 2D}[\Rb,(R_0,0),q=\omega/v,\omega]\cdot\zz,
+\end{align}
+It is useful to expand $\mathcal{G}^{\rm ind}_{\rm 2D}$ in azimuthal components as
+\begin{align} \label{eq_def_modal_components} %--
+\mathcal{G}^{\rm ind}_{\rm 2D}(\Rb,\Rb_0,q,\omega) \cdot \zz &= \sum_{m } \sum_{\sigma=\s,\p}
+\begin{cases} 
+  \gb^{\rm  ind}_{1,qm\sigma}(\Rb,\Rb_0,q,\omega), & R<a , \\ \\
+  \gb^{\rm  ind}_{0,qm\sigma}(\Rb,\Rb_0,q,\omega), & R>a.
+\end{cases}
+\end{align}
+Matching the cylindrical-wave expansion of Eq.~\eqref{eq_Eind_scattering} to the $q$-resolved representation above, and using the basis functions defined in Eqs.~\eqref{eq_EJ_general}, we obtain the coefficients
+\begin{subequations} \label{eqs_GreenTensor_ind_3_inside} %--
+\begin{align} \label{eq_Gind_p_1} %--
+&\gb^{\rm  ind}_{1,qm\p}(\Rb,\Rb_0,q,\omega)={\dfrac{\ii\pi Q_0}{\sqrt{\epsilon}}} \ee^{\ii m(\phi-\phi_0)} H^{(1)}_m(Q_0R_0)A_{qm\p\p}
+\begin{bmatrix}
+  \ii q\, J'_m(Q_1R) \\ \\
+  -\dfrac{mq}{Q_1R}J_m(Q_1R) \\ \\
+  Q_1\, J_m(Q_1R)
+\end{bmatrix}
+,\\ \nonumber\\
+&\gb^{\rm  ind}_{1,qm\s}(\Rb,\Rb_0,q,\omega)={\dfrac{\ii\pi Q_0\omega}{c}} \ee^{\ii m(\phi-\phi_0)}  H^{(1)}_m(Q_0R_0)A_{qm\s\p}
+\begin{bmatrix}
+  \dfrac{\ii m}{Q_1R}J_m(Q_1R) \\ \\
+  -J'_m(Q_1R) \\ \\
+  0
+\end{bmatrix},
+\end{align}
+\end{subequations}
+for $R<a$ (inside the cylinder), and 
+\begin{subequations} \label{eqs_GreenTensor_ind_3} %--
+\begin{align} \label{eq_Gind_p_2} %--
+&\gb^{\rm ind}_{0,qm\p}(\Rb,\Rb_0,q,\omega)=\ii\pi Q_0\;\ee^{\ii m (\phi-\phi_0)} H^{(1)}_m(Q_0R_0) r_{qm\p\p}
+\begin{bmatrix}
+  \ii q\, H^{(1)'}_m(Q_0R) \\ \\
+  -\dfrac{mq}{Q_0R}H^{(1)}_m(Q_0R) \\ \\
+  Q_0\, H^{(1)}_m(Q_0R)
+\end{bmatrix}   
+,\\ \nonumber\\
+&\gb^{\rm  ind}_{0,qm\s}(\Rb,\Rb_0,q,\omega)={\dfrac{\ii\pi Q_0\omega}{c}} \ee^{\ii m(\phi-\phi_0)}    H^{(1)}_m(Q_0R_0) r_{qm\s\p}
+\begin{bmatrix}
+  \dfrac{\ii m}{Q_0R}H^{(1)}_m(Q_0R) \\ \\  
+  -H^{(1)'}_m(Q_0R) \\ \\
+  0
+\end{bmatrix},
+\end{align}
+\end{subequations}
+for $R>a$ (in the surrounding vacuum). 
+
+% =========================================================
+\section{Wave packet launched by a bent electron trajectory}\label{sec_bent_trajectory}
+
+We consider an electron following a gently bent trajectory in the $x-z$ plane, described by $\rb_{e}(t) \approx x_{e}(t)\xx + v t \zz$ with constant velocity $v$ along the waveguide direction $z$ and a small normal velocity $|\dot{x}_e|\ll v$, as sketched in Fig.~\ref{FigS1}(b). To leading order in $|\dot x_{e}|/v$, the electron current density can be written as $\jb(\rb,\omega)=-e\,\delta[x - x_{e}(z/v)]\,\delta(y)\,\ee^{\ii \omega z/v}\,\zz$. Applying Eq.~(\ref{eq_Eind_q_resolved}) in Sec.~\ref{sec_scattered_field_dipole} to this current, the induced field becomes
+\begin{align} \label{eq_Eelectron_aux_e_encounter} %--
+\Eb^{\rm ind}(\rb,\omega)  = -\dfrac{\ii e}{\omega} \int\dfrac{dq}{2\pi}\; \ee^{\ii qz} \int dz'\; \ee^{-\ii(q-\omega/v)z'}\; \mathcal{G}^{\rm ind}_{\rm 2D}\big[\Rb,(x_{e}(z'/v),0),q,\omega\big]\cdot\zz.
+\end{align}
+In contrast to the straight-line trajectory, the phase-matching condition $q=\omega/v$ is no longer imposed unless $x_{e}(t)$ is independent of $t$. Therefore, trajectory bending produces mixing of longitudinal momenta and replaces the sharp selection rule of a parallel trajectory with a finite momentum overlap determined by the electron history.
+
+In this work, we restrict our analysis to the lowest-order TM mode with $m=0$ azimuthal symmetry. Using Eq.~(\ref{eq_def_modal_components}), and changing the integration variable to $\tau=z'/v$, the induced field in medium $j$ becomes
+\begin{align} \label{eq_Eelectron_aux_e_encounter3} %--
+\Eb^{\rm ind}_{j}(\rb,\omega) = -\dfrac{\ii e v}{\omega} \int \dfrac{dq}{2\pi}\,\ee^{\ii qz} \int_{-\infty}^\infty d\tau \, \ee^{-\ii\tau(vq-\omega)} \gb^{\rm ind}_{j,q0\p}\big[\Rb,(x_{e}(\tau),0),q,\omega\big],
+\end{align}
+where $j=0$ and 1 denote the media outside and inside the cylinder, respectively. Here, $\gb^{\rm ind}_{j,q0\p}$ is the $m=0$ p-polarized component of the two-dimensional induced Green tensor given in Eqs.~\eqref{eq_Gind_p_1} and \eqref{eq_Gind_p_2}, which we now evaluate along the electron trajectory.
+
+We now focus on the point $(q_{\rm WG},\omega_{\rm WG})$ obtained from the intersection between the electron line $q=\omega/v$ and the lowest guided mode under consideration in the spectral $q-\omega$ diagram. The Green tensor contains two simple poles at $q=\pm q_{\rm WG}$, which allows us to perform the $q$ integral within the mode-pole approximation. More precisely, we approximate the scattering coefficients as prescribed by Eqs.~\eqref{eq_PPA} (see Sec.~\ref{section_PPA}). Neglecting nonresonant contributions to the integrand, applying the residue theorem, and transforming back to the time domain, we obtain
+\begin{align} \label{eq_Eind_time2} %--
+\Eb^{\rm ind}_{j}(\rb,t) = \dfrac{2e}{\pi} \sum_\pm \int_0^\infty d\omega\;\Ree\bigg\{\ii^j\dfrac{\Delta_{0}\mathcal{R}_{j}}{k_j}\, u_\pm(z,\omega)\, \big[\pm q_{\rm WG}{\xi}'_j\,\RR + \ii\Delta_{j}{\xi}_j\,\zz\big]\, \ee^{\pm\ii q_{\rm WG}z-\ii\omega t}\bigg\}
+\end{align}
+with
+\begin{subequations} \label{eqs_aux_function_causality} %--
+\begin{align}
+u_+(z,\omega)&=\frac{v}{c}\int_{-\infty}^{z/v}d\tau\,K_0[\Delta_{0}x_{e}(\tau)]\,\ee^{\ii(\omega-q_{\rm WG}v)\tau},\\
+u_-(z,\omega)&=\frac{v}{c}\int_{z/v}^{\infty}d\tau\,K_0[\Delta_{0}x_{e}(\tau)]\,\ee^{\ii(\omega + q_{\rm WG} v ) \tau},
+\end{align}
+\end{subequations}
+where $\Delta_{j}=\sqrt{q^2_{\rm WG}-\epsilon_j(\omega/c)^2-\ii0^+}$ (with ${\rm Re}\{\Delta_j\}>0$), $\xi_1 =I_0(\Delta_{1}R)$, $\xi_0 = 2K_0(\Delta_{0}R)/\pi$, $I_0$ and $K_0$ are the modified Bessel functions of order zero, and the prime in $\xi'_j$ indicates the derivative with respect to the argument. In Eq.~(\ref{eq_Eind_time2}), $\mathcal{R}_{j}$ is the corresponding residue obtained from the mode-pole approximation, given by Eqs.~\eqref{eq_residues_PPA} in Sec.~\ref{section_PPA}. The waveguide permittivity is $\epsilon_1=\epsilon$ and the surrounding vacuum has $\epsilon_0=1$. For compactness, the $\omega$ dependence of $q_{\rm WG}$, $\Delta_{j}$, and $\mathcal{R}_{j}$ are implicitly understood. Introducing the electron position $z'=v\tau$ at time $\tau$, the combined phase factors in Eqs.~(\ref{eq_Eind_time2}) and (\ref{eqs_aux_function_causality}) reduce to $\exp\{\ii q_{\rm WG}|z-z'|-\ii\omega(t-\tau)\}$. The two terms describe guided waves launched along the electron trajectory and propagating in opposite directions. Thus, Eq.~\eqref{eq_Eind_time2} represents the time-dependent guided wave packet launched by the bent electron and propagating along the cylindrical waveguide.
+
+% --- Figure S2 -------------------------------------------
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.36\linewidth]{FigS2.pdf}
+\caption{\textbf{Contributions of higher azimuthal orders to the electron-induced field.} Frequency-domain induced-field intensity at the surface observation point $\mathbf r_{\rm{obs}}=(a,0,z_{\rm{obs}})$ for the parameters of Fig. 1(d). The lower curves ($m>0$) show the separate contributions of azimuthal orders $m=1,2,3$ (identical to those of $-m$ orders), while the blue curve corresponds to $m = 0$.}
+\label{FigS2}
+\end{figure}
+
+% ---------------------------------------------------------
+\subsection{Contribution of higher azimuthal orders}
+
+The wave-packet expression above retains the lowest guided TM band with azimuthal symmetry $m=0$. To quantify this approximation, in which we neglect the contribution of higher orders near $\omega\approx\omega_{\rm WG}$, we calculate the induced field associated with each of the azimuthal orders $m=0-3$ for the same bent electron trajectory, using the scattering coefficients of Sec.~\ref{sec_scattering_coeff}. Figure~\ref{FigS2} shows that the $m=0$ contribution dominates near $\omega\approx\omega_{\rm WG}$, while the relative contribution of higher-order components ($m>0$) grows away from $\omega_{\rm WG}$. 
+
+% ---------------------------------------------------------
+\subsection{Comparison with a finite straight-line trajectory}
+
+As a benchmark, we compare the bent-trajectory spectrum of Fig.~1(d) of the main text with that of a finite straight-line trajectory. We consider an electron propagating parallel to the waveguide at a constant surface separation $b$ over an effective interaction length $L$. The corresponding field follows from Eq.~(\ref{eq_Eelectron_aux_e_encounter3}) by setting $x_e=a+b$ and restricting the integration over $\tau$ to an interval of duration $L/v$, leading to 
+\begin{align}
+ \label{eq:straight_finite}
+|u^{\rm st}(\omega)|^2 = 
+\dfrac{v^2}{c^2}\, |K_0[\Delta_{0} (a+b)] |^2\; \frac{ 1+\ee^{-2q_{\rm i}L} -2\ee^{-q_{\rm i}L}
+\cos\!\left[(\omega-v q_{\rm r})L/v\right] }{(\omega-v q_{\rm r})^2+(vq_{\rm i})^2},
+\end{align}
+where we write the complex guided-mode wave vector as $q_{\rm WG}=q_{\rm r}+\ii q_{\rm i}$. For small losses ($q_{\rm i}L\ll1$), Eq.~(\ref{eq:straight_finite}) reduces to a squared sinc function of $(\omega-vq_{\rm r})L/2v$. In contrast, a Lorentzian profile is approached in the limit $q_{\rm i}L\gg1$. Both profiles are peaked near the phase-matching condition $\omega=vq_{\rm r}$. Fitting the bent-trajectory spectrum shown in Fig.~1(d) with Eq.~(\ref{eq:straight_finite}) yields an effective interaction length $L=526~\mu$m for $a=200$~nm.
+
+% =========================================================
+\section{Scattering coefficients of a homogeneous cylindrical waveguide}
+\label{sec_scattering_coeff}
+
+Here, we derive expressions for the coefficients $A_{qm \sigma\sigma' }$ and $r_{qm \sigma\sigma'}$ defined in Sec.~\ref{sec_scattered_field_dipole}, corresponding to scattered and incident polarizations $\sigma$ and $\sigma'$, respectively. These coefficients are obtained by enforcing the electromagnetic boundary conditions at the cylindrical surface, namely, the continuity of the tangential components of the electric and magnetic fields (along $\hat{\bf\varphi}$ and $\zz$) at $R=a$. Importantly, the azimuthal number $m$ is conserved during scattering because of axial symmetry, which allows the boundary conditions to be applied to each azimuthal order independently. Likewise, $q$ is conserved because of translational invariance along $z$. Following Refs.~\cite{paper047,paper385}, the boundary conditions can be expressed in matrix form as
+\begin{subequations}
+\begin{align} \label{eq_boundary_conditions_electron} %--
+\begin{bmatrix} A_{qm{\rm sp}}\\ \\ r_{qm{\rm sp}}\\ \\ A_{qm{\rm pp}}\\ \\ r_{qm{\rm pp}} \end{bmatrix}
+=M_{qm}^{-1}\cdot S_{qm\p},
+\end{align}
+where we introduce the matrix
+\begin{align} \label{eq_Matrix} %--
+M_{qm} = 
+\begin{bmatrix}
+\dfrac{\sqrt{\epsilon} Q_1}{k_1}J_m(Q_1a) & - \dfrac{Q_0}{k }H^{(1)}_m(Q_0a) & 0 & 0\\ \\
+ J'_m(Q_1a) & - H^{(1)'}_m(Q_0a) & \dfrac{mq}{k_1Q_1a} J_m(Q_1a) & -\dfrac{mq}{kQ_0a} H^{(1)}_m(Q_0a) \\ \\
+0 & 0  & \dfrac{Q_1}{k_1} J_m(Q_1a) & -\dfrac{Q_0}{k} H^{(1)}_m(Q_0a) \\ \\
+\dfrac{\sqrt{\epsilon} mq}{k_1 Q_1 a} J_m(Q_1a) & -\dfrac{mq}{kQ_0a}H^{(1)}_m(Q_0a) & \sqrt{\epsilon}J'_m(Q_1a) & -H^{(1)'}_m(Q_0a) 
+\end{bmatrix}.
+\end{align}
+The source in Eq.~(\ref{eq_boundary_conditions_electron}) is given by
+\begin{align} \label{eq_source_vector_p} %--
+S_{qm\p}=\begin{bmatrix}
+0\\ \\ \dfrac{mq}{kQ_0a}J_{m}(Q_0a) \\ \\ \dfrac{Q_0}{k } J_m(Q_0a) \\ \\ J'_m(Q_0a)
+\end{bmatrix},
+\end{align}
+\end{subequations}
+corresponding to an electron moving outside and parallel to the waveguide, which only contributes p-polarized incident waves. After some algebra, Eq.~(\ref{eq_boundary_conditions_electron}) leads to the scattering coefficients
+\begin{subequations} \label{eqs_coefficients_fields} %--
+\begin{align}
+\label{eqs_coefficients_As} %--
+A_{qm\s\p}&=\frac{1}{\mathcal{D}_{qm}}\; k_1Q_0^2Q_1amq(f_0-g)\big(Q_1^2-Q_0^2\big)\; \dfrac{J_m(Q_0a)}{J_m(Q_1a)}, \\
+\label{eqs_coefficients_Ap} %--
+A_{qm\p\p}&=\frac{1}{\mathcal{D}_{qm}}\;k_1Q_1^2Q_0^3a^2(f_0-g)\big(f_1k_1Q_0-gkQ_1\sqrt{\epsilon}\big)\; \dfrac{J_m(Q_0a)}{J_m(Q_1a)}, \\
+\label{eqs_coefficients_tsp} %--
+r_{qm\s\p}&=\frac{1}{\mathcal{D}_{qm}}\; kQ_1^2Q_0 \sqrt{\epsilon}amq(f_0-g)(Q_1^2-Q_0^2)\; \dfrac{J_m(Q_0a)}{H^{(1)}_m(Q_0a)}, \\
+\label{eqs_coefficients_tpp} %--
+r_{qm\p\p}&=\frac{1}{\mathcal{D}_{qm}}\; \Big[kQ_0^2Q_1^3a^2(f_0-g)\big(f_1k_1Q_0-gkQ_1\sqrt{\epsilon}\big)-\mathcal{D}_{qm}\Big]\; \dfrac{J_m(Q_0a)}{H^{(1)}_m(Q_0a)},
+\end{align}
+\end{subequations}
+where
+\begin{align} \label{eqs_common_denominator} %--
+& \mathcal{D}_{qm}=-m^2 q^2 \big(Q_1^2-Q_0^2\big)^2\sqrt{\epsilon}+a^2Q_1^2Q_0^2\big(gkQ_1\sqrt{\epsilon}-f_1k_1Q_0\big)\big(gkQ_1-f_1k_1Q_0\sqrt{\epsilon}\big),
+\end{align}
+$f_j=J'_m(Q_ja)/J_m(Q_ja)$ and $g=H^{(1)'}_m(Q_0a)/H^{(1)}_m(Q_0a)$.
+
+% ---------------------------------------------------------
+\subsection{Dispersion relations}
+\label{sec_waveguide_modes}
+
+The dispersion relations for the modes supported by the cylindrical waveguide are obtained from the poles $\mathcal{D}_{qm}=0$ of the scattering coefficients in Eqs.~\eqref{eqs_coefficients_fields}, which are also signaled by the vanishing of the secular determinant $\det\{M_{qm}\}=0$. This condition determines the mode frequencies (corresponding to different modes) for each combination of $q$ and $m$.
+
+We are interested in $m=0$ modes, for which the secular matrix $M_{qm}$ in Eq.~\eqref{eq_Matrix} becomes block diagonal [see also Eq.~\eqref{eqs_common_denominator}], leading to two separate sets of modes, associated with the vanishing of the two matrix blocks and corresponding to pure TM and TE polarizations. More precisely,
+\begin{subequations} \label{eqs_TM_TE_modes} %--
+\begin{align}
+& \text{TE:}\quad\quad\quad \dfrac{Q_0}{Q_1} \dfrac{J'_0(Q_1a)}{J_0(Q_1a)}=\dfrac{H'^{(1)}_0(Q_0a)}{H^{(1)}_0(Q_0a)},\\
+  \label{eq_TM_modes}
+& \text{TM:}\quad\quad\quad \dfrac{{\epsilon}Q_0}{Q_1}\dfrac{J'_0(Q_1 a)}{J_0(Q_1 a)}=\dfrac{H'^{(1)}_0(Q_0a)}{H^{(1)}_0(Q_0a)}.
+ \end{align}
+\end{subequations}
+In this work, we focus on the lowest-order TM mode with $m=0$. The dominant guided contribution is then identified from the intersection of the electron line and the guided-mode dispersion, which occurs at a point $(q_{\rm WG},\omega_{\rm WG})$ in $q-\omega$ space [see Fig.~1(b) in the main text]. Figure~\ref{FigS3} shows the dependence of $\omega_{\rm WG}$ and $q_{\rm WG}$ on the normalized electron velocity $v/c$ for a waveguide permittivity $\epsilon=12.25$, illustrating that faster electrons select guided modes with lower energy and smaller $q_{\rm WG}$.
+
+% --- Figure S3 -------------------------------------------
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{FigS3.pdf}
+\caption{\textbf{Electron--waveguide phase matching.} \textbf{(a)}~Mode frequency $\omega_{\rm WG}$ and \textbf{(b)} corresponding wave vector $q_{\rm WG}a$ as functions of the normalized electron velocity $v/c$ for the lowest-order TM mode with $m=0$ azimuthal symmetry in a cylindrical waveguide of radius $a$ and permittivity $\epsilon=12.25$.}
+\label{FigS3}
+\end{figure}
+
+% ---------------------------------------------------------
+\subsection{Mode-pole approximation}
+\label{section_PPA}
+
+For frequencies and wave vectors close to the mode under consideration, we can approximate the response of the waveguide by retaining only the dominant pole in the scattering coefficients. Since $m=0$, the s-polarized transmission and reflection coefficients vanish [$A_{qm\s\p}=r_{qm\s\p}=0$, see Eqs.~(\ref{eqs_coefficients_fields})], while the p-polarized coefficients contain simple poles at $q=\pm q_{\rm WG}$, so we approximate them as
+\begin{subequations}
+\label{eq_PPA}
+\begin{align}
+A_{q0\p\p} &\approx \mathcal{R}_{1}\;\bigg(\dfrac{1}{q-q_{\rm WG}} - \dfrac{1}{q+q_{\rm WG}}\bigg),\\
+r_{q0\p\p} &\approx \mathcal{R}_{0}\;\bigg(\dfrac{1}{q-q_{\rm WG}} - \dfrac{1}{q+q_{\rm WG}}\bigg),
+\end{align}
+\end{subequations}
+where the residues $\mathcal{R}_{j}$ are obtained by expanding the denominator $\mathcal{D}_{qm}$ in the scattering coefficients $A_{qm\p\p}$ and $r_{qm\p\p}$ [Eqs.~\eqref{eqs_coefficients_Ap} and \eqref{eqs_coefficients_tpp}] as $\mathcal{D}_{qm}\approx(q-q_{\rm WG})\,\partial_q\mathcal{D}_{qm}\big|_{q=q_{\rm WG}}$ near the simple pole at $q=q_{\rm WG}$. More precisely, we obtain
+\begin{subequations}
+\label{eq_residues_PPA}
+\begin{align}
+\mathcal{R}_{1}&=\dfrac{Q_0(g-f_0)\sqrt{\epsilon}}{\partial_q(Q_1 g-\epsilon Q_0f_1)} \dfrac{J_0(Q_0a)}{J_0(Q_1a)} \Big|_{q=q_{\rm WG}} ,\\
+\mathcal{R}_{0}&=\dfrac{\epsilon Q_0f_1-Q_1f_0}{\partial_q(Q_1g-\epsilon Q_0f_1)} \dfrac{J_0(Q_0a)}{H_0^{(1)}(Q_0a)} \Big|_{q=q_{\rm WG}}
+\end{align}
+\end{subequations}
+from the explicit expressions in Eqs.~\eqref{eqs_coefficients_Ap} and \eqref{eqs_coefficients_tpp}, respectively.
+
+% =========================================================
+\section{Gate-controlled electron dynamics}
+\label{sec_parabolic_trajectory}
+
+The electron trajectory is mainly determined by the repulsive external force $F^{\rm DC}_x =e\partial_x V^{\rm DC}(x,y)>0$ produced by DC gating in the configuration depicted in Fig.~\ref{FigS1}(b), pushing the electron away from the waveguide. Here, $V^{\rm DC}(x,y)$ is the corresponding potential distribution in the $x-y$ plane perpendicular to the waveguide, which we calculate in Sec.~\ref{sec_section_potential_cylinder}. In addition, an attractive image force $ F^{\mathrm{im}}_x(x)=e\partial_x V^{\rm im}(x)<0$ is present because of the self-interaction between the electron and the waveguide material, which mainly acts at small distances compared with the waveguide radius (i.e., we consider $b\ll a$). We estimate the image force by approximating the waveguide surface as a planar perfect electric conductor (PEC), for which the image potential becomes $V^{\rm im}(x)=e/[4\gamma(x-a)]$ after incorporating dynamical corrections due to the electron velocity through the Lorentz factor $\gamma=1/\sqrt{1-v^2/c^2}$ \cite{F1993,PAV2026}.
+
+The electron trajectory along the transverse direction $x$ is determined by the relativistic equation of motion
+\begin{align} \label{eq_electron_trajectory_aux} %--
+\me \gamma \dfrac{d^2x}{dt^2} = e\,\dfrac{\partial\big[V^{\rm DC}(x,0)+V^{\rm im}(x)\big]}{\partial {x}},
+\end{align}
+where $\me$ is the electron mass, $x=y=0$ corresponds to the waveguide axis, and the electron trajectory is taken to be contained in the $x-z$ plane. We have $v \sin\theta\ll v$ and assume a small angle of incidence $\theta\ll1$, so that $\gamma$ remains nearly constant in time. Under this approximation, motion along the longitudinal $z$ direction is described by $z_e(t)\approx vt$ (since $\cos\theta\approx1$), while the transverse trajectory $x_e(t)$ follows Eq.~\eqref{eq_electron_trajectory_aux}. Multiplying both sides of Eq.~\eqref{eq_electron_trajectory_aux} by $dx/dt$ and integrating over time, we find
+\begin{align} \label{eq_motion_electron_aux} %--
+\dfrac{dx}{dt}&=\pm\sqrt{\dfrac{2e[V^{\rm DC}(x,0)+V^{\rm im}(x)]}{\me\gamma} +v^2\sin^2\theta},
+\end{align}
+where the $-$ and $+$ signs correspond to the incoming and outgoing parts of the trajectory (before and after the turning point), respectively, and we have set the integration constant such that the normal velocity is $\pm v\sin\theta$ at infinity. The turning point $x-a=b$ [see Fig.~\ref{FigS1}(b)] corresponds to $dx/dt=0$, signaling the balance between the transverse kinetic energy and the sum of electrostatic and image potential energies, that is, $-e[V^{\rm DC}(b+a,0)+V^{\rm im}(a+b)]=(\me\gamma/2)\,v^2\sin^2\theta$.
+
+% --- Figure S4 -------------------------------------------
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.7\linewidth]{FigS4.pdf}
+\caption{{\bf Effect of the image potential on the velocity dependence of the guided-field linewidth and spectral weight.} We show \textbf{(a)} the linewidth $\gamma_f$ and \textbf{(b)} the spectral weight $\mathcal{A}$ calculated without (solid curves, reproduced from Fig. 2 of the main text) and with (dashed curves) the image force for different values of ${\rm Im}\{\epsilon\}$ [see legend in (a)], with $a=200$ nm and $b/a=0.1$. The upper horizontal axes indicate the incidence angle $\theta$ without the image force.}
+\label{FigS4}
+\end{figure*}
+
+Although the image force is comparable in magnitude to the electrostatic force near the turning point for the parameters considered in this work, it only produces a moderate increase in the spectral weight $\mathcal{A}$ and a slight narrowing of the linewidth $\gamma_f$, without qualitatively modifying their dependence on electron velocity (see Fig.~\ref{FigS4}). Therefore, in the main text, we neglect the effect of the image force on the trajectory to obtain results that are independent of the absolute waveguide radius within our scale-invariant model. More details about the calculation of these forces are given in Ref.~\cite{PAV2026}.
+
+% ---------------------------------------------------------
+\section{Electrostatic potential of a gated cylindrical wire}\label{sec_section_potential_cylinder}
+
+Here, we compute the electrostatic potential produced for the configuration of Fig.~\ref{FigS1}(b), treating the self-standing waveguide as a gated PEC wire of radius $a$. Following Ref.~\cite{paper194}, we use the method of images to account for the bottom planar gate and bias the wire at a voltage $-V_0$ relative to the grounded gate, with $V_0>0$. We express the resulting DC potential distribution in terms of the surface charge density $\sigma(\varphi)$ induced on the waveguide surface, where $\varphi$ is the azimuthal angle along the wire circumference. More precisely, taking $x=y=0$ at the wire axis, we have
+\begin{align} \label{eq_potential_aux_3n} %--
+V^{\rm DC}(x,y)=a\int_0^{2\pi} d\varphi \int_{-\infty}^\infty dz \;\sigma(\varphi)
+\;\bigg[&\dfrac{1}{\sqrt{|(x-a\cos\varphi,y-a\sin\varphi)|^2+z^2}} \\
+-&\dfrac{1}{\sqrt{|(x+2(d+a)+a\cos\varphi,y-a\sin\varphi)|^2+z^2}} \bigg], \nonumber
+\end{align}
+where $d$ is the distance from the waveguide surface to the bottom gate [see Fig.~\ref{FigS1}(b)], and the second term inside the square brackets arises from the image charges produced by the presence of the bottom gate, which is also treated as a PEC. Integrating over $z$ and considering that the sum of waveguide and image charges must vanish, we can recast Eq.~(\ref{eq_potential_aux_3n}) into
+\begin{align} \label{eq_final_potential_3nanowires} %--
+V^{\rm DC}(x,y)&=a\int_0^{2\pi} d\varphi  \;M(x,y,\varphi) \;\sigma(\varphi),
+\end{align}
+where
+\begin{align} \nonumber %--
+M(x,y,\varphi)=2\log\bigg[\frac{|(x+2(d+a)+a\cos\varphi,y-a\sin\varphi)|}{|(x-a\cos\varphi,y-a\sin\varphi)|}\bigg].
+\end{align}
+We obtain a numerical solution for the charge distribution $\sigma(\varphi)$ by discretizing the $\varphi$ integral with $N$ points $\varphi_j=2\pi j/N$ indexed by $j=0,\dots,N-1$, such that Eq.~(\ref{eq_final_potential_3nanowires}) becomes
+\begin{align} \nonumber %--
+V^{\rm DC}(x,y)&=\frac{2\pi a}{N}\sum_{j=0}^{N-1} M(x,y,\varphi_j) \;\sigma_j,
+\end{align}
+where $\sigma_j\equiv\sigma(\varphi_j)$. For observation points on the cylinder surface, we evaluate the diagonal matrix elements by averaging the logarithmic kernel over the corresponding angular interval, rather than evaluating it at its center. Finally, we solve the linear set of equations $-V_0=(2\pi a/N)\sum_{j'} M(a\cos\varphi_j,a\sin\varphi_j,\varphi_{j'})\,\sigma_{j'}$ to find the surface charges, where $-V_0$ is the bias voltage at the wire. Note that, by construction, the potential is zero at the planar gate [see Eq.~(\ref{eq_potential_aux_3n})].
+
+% --- Figure S5 -------------------------------------------
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{FigS5.pdf}
+\caption{{\bf Surface-charge distribution in a biased infinite cylindrical wire.}
+%
+\textbf{(a)}~Average magnitude of the surface charge density in a cylindrical wire plotted as a function of the surface-to-surface distance $d$ between the wire and a planar gate and normalized to the wire radius $a$. We show numerical results (solid curve) and compare them with an analytical estimate [dashed curve, $\langle|\sigma|\rangle=2\sigma_0/\log(2+2d/a)$].
+%
+\textbf{(b)}~Numerically calculated surface charge density of a cylindrical wire as a function of the azimuthal angle $\varphi$ for $d/a=1$ [corresponding to the green dot in panel (a)]. The inset illustrates a general configuration in which a wire of radius $a$ is placed at a distance $d$ from a planar gate. The angle $\varphi$ is defined from the $x$-axis. The farthest and nearest points to the gate are marked with color-coordinated dots in the curve and in the inset. 
+%
+\textbf{(c)}~Potential $V^{\rm DC}(x,0)$ along the $x$ axis for different values of the $d/a$ ratio.}
+\label{FigS5}
+\end{figure*}
+
+In the $d\gg a$ limit, the average charge density in the wire can be estimated as $\langle|\sigma|\rangle=(2\pi)^{-1}\int d\varphi\,|\sigma(\varphi)|\approx2\sigma_0/\log(2+2d/a)$, where $\sigma_0=V_0/8\pi a$ is the magnitude of the charge density in a parallel-plate capacitor for a plate distance $2a$ (see Ref.~\cite{paper235} for details). Deviations from this behavior are observed at relatively small values of $d/a$ [Fig.~\ref{FigS5}(a)]. In addition, the magnitude of the surface charge density is larger on the side of the wire facing the planar gate [Fig.~\ref{FigS5}(b)]. In this work, we are interested in the force acting on the electron and, therefore, on the slope of the potential distribution along $x$ close to the wire surface, for which smaller $d/a$ values are beneficial if we maintain $V_0$ fixed [Fig.~\ref{FigS5}(c)].
+
+% =========================================================
+\section{Energy absorption by a small particle}\label{dipolarabsorption}
+
+We start by calculating the energy $\mathcal{E}^{\rm ext}$ extracted from an external electric field $\Eb^{\rm ext}(t)=(2\pi)^{-1}\int_{-\infty}^{\infty}d\omega\,\Eb^{\rm ext}(\omega)\ee^{-\ii\omega t}$ by a small particle. The particle, which we characterize through a frequency-dependent polarizability $\alpha(\omega)$, acquires an induced dipole with Fourier components $\pb(\omega)=\alpha(\omega)\Eb^{\rm ext}(\omega)$. The energy transferred from the field to the particle is obtained by integrating $\Eb^{\rm ext}(t)\cdot d\pb(t)/dt$ over time \cite{J1999}. Putting these elements together, integrating over time, and using the reality of the time-domain field and dipole to reduce the remaining frequency integral to the positive-frequency region, we obtain
+\begin{align} \label{Qabs} %--
+\mathcal{E}^{\rm ext}=\frac{1}{\pi}\int_0^\infty \omega\,d\omega\;\Imm\{\alpha(\omega)\}\left|\Eb^{\rm ext}(\omega)\right|^2.
+\end{align}
+The energy $\mathcal{E}^{\rm abs}$ absorbed by the particle can be calculated by integrating the inward flux of the Poynting vector over a sphere surrounding the particle. Expressing the electromagnetic fields in the frequency domain, we can relate the result to the absorption cross-section associated with each frequency component under plane-wave irradiation. This leads to an expression for $\mathcal{E}^{\rm abs}$ similar to Eq.~(\ref{Qabs}), but with $\Imm\{\alpha(\omega)\}$ replaced by $\Imm\{\alpha(\omega)\}-(2\omega^3/3c^3)|\alpha(\omega)|^2$, where the second term accounts for radiative reaction \cite{J1999}. In this work, we adopt the latter expression and incorporate radiative reaction in the particle response through the corrected polarizability $\alpha(\omega)=[\alpha_0^{-1}(\omega)-2\ii\omega^3/3c^3]^{-1}$, where $\alpha_0(\omega)=a_p^3\omega_p^2/[\omega_p^2-\omega(\omega+\ii\gamma_p)]$ describes a particle of effective size $a_p$, resonance frequency $\omega_p$, and nonradiative damping rate $\gamma_p$. Near resonance, the particle response then acquires a total linewidth $\gamma_p+\gamma_{\rm rad}$, where $\gamma_{\rm rad}=(2/3)(\omega_pa_p/c)^3\omega_p$ is the radiative damping rate, and only a fraction $\gamma_p/(\gamma_p+\gamma_{\rm rad})$ of the energy extracted from the field is absorbed, while the remainder is reradiated. We neglect the modification of the particle polarizability by its electromagnetic interaction with the waveguide. Our results thus describe the energy absorbed by the particle within the prescribed-field approximation. In the main text, we use the electron-induced field as the external field entering the expression for the absorbed energy.
+
+%\bibliography{../../../bibtex/refsL.bib}
+
+%merlin.mbs apsrev4-1.bst 2010-07-25 4.21a (PWD, AO, DPC) hacked
+%Control: key (0)
+%Control: author (0) dotless jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (1) range
+%Control: year (0) verbatim
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{9}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{http://dx.doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {{Garc\'{\i}a de Abajo}}\ \emph
+  {et~al.}(2003)\citenamefont {{Garc\'{\i}a de Abajo}}, \citenamefont
+  {Rivacoba}, \citenamefont {Zabala},\ and\ \citenamefont
+  {Echenique}}]{paper047}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont
+  {{Garc\'{\i}a de Abajo}}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Rivacoba}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Zabala}}, \
+  and\ \bibinfo {author} {\bibfnamefont {P.~M.}\ \bibnamefont {Echenique}},\
+  }\bibfield  {title} {\enquote {\bibinfo {title} {Electron energy loss
+  spectroscopy {a}s a probe of two-dimensional photonic crystals},}\ }\href
+  {\doibase 10.1103/PhysRevB.68.205105} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys.\ Rev.\ B}\ }\textbf {\bibinfo {volume} {68}},\ \bibinfo
+  {pages} {205105} (\bibinfo {year} {2003})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Rodr{\'\i}guez Echarri}}\ \emph
+  {et~al.}(2022)\citenamefont {{Rodr{\'\i}guez Echarri}}, \citenamefont {Cox},\
+  and\ \citenamefont {{Garc\'{\i}a de Abajo}}}]{paper385}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {{Rodr{\'\i}guez Echarri}}}, \bibinfo {author} {\bibfnamefont {J.~D.}\
+  \bibnamefont {Cox}}, \ and\ \bibinfo {author} {\bibfnamefont {F.~J.}\
+  \bibnamefont {{Garc\'{\i}a de Abajo}}},\ }\bibfield  {title} {\enquote
+  {\bibinfo {title} {Direct generation of entangled photon pairs in nonlinear
+  optical waveguides},}\ }\href {\doibase 10.1515/nanoph-2021-0736} {\bibfield
+  {journal} {\bibinfo  {journal} {Nanophotonics}\ }\textbf {\bibinfo {volume}
+  {11}},\ \bibinfo {pages} {1021--1032} (\bibinfo {year} {2022})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Jackson}(1999)}]{J1999}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~D.}\ \bibnamefont
+  {Jackson}},\ }\href@noop {} {\emph {\bibinfo {title} {Classical
+  Electrodynamics}}}\ (\bibinfo  {publisher} {Wiley},\ \bibinfo {address} {New
+  York},\ \bibinfo {year} {1999})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Abramowitz}\ and\ \citenamefont
+  {Stegun}(1972)}]{AS1972}%
+  \BibitemOpen
+  \bibinfo {editor} {\bibfnamefont {M.}~\bibnamefont {Abramowitz}}\ and\
+  \bibinfo {editor} {\bibfnamefont {I.~A.}\ \bibnamefont {Stegun}},\ eds.,\
+  \href@noop {} {\emph {\bibinfo {title} {Handbook of Mathematical
+  Functions}}}\ (\bibinfo  {publisher} {Dover},\ \bibinfo {address} {New
+  York},\ \bibinfo {year} {1972})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Garc\'{\i}a de Abajo}}(2010)}]{paper149}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont
+  {{Garc\'{\i}a de Abajo}}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Optical excitations in electron microscopy},}\ }\href {\doibase
+  10.1103/RevModPhys.82.209} {\bibfield  {journal} {\bibinfo  {journal} {Rev.\
+  Mod.\ Phys.}\ }\textbf {\bibinfo {volume} {82}},\ \bibinfo {pages} {209--275}
+  (\bibinfo {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ford}(1993)}]{F1993}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~H.}\ \bibnamefont
+  {Ford}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Electromagnetic
+  vacuum fluctuations and electron coherence},}\ }\href {\doibase
+  10.1103/PhysRevD.47.5571} {\bibfield  {journal} {\bibinfo  {journal} {Phys.\
+  Rev.\ D}\ }\textbf {\bibinfo {volume} {47}},\ \bibinfo {pages} {5571--5580}
+  (\bibinfo {year} {1993})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Prelat}\ \emph {et~al.}(2026)\citenamefont {Prelat},
+  \citenamefont {Abdullah}, \citenamefont {Velasco},\ and\ \citenamefont
+  {{Garc\'{\i}a de Abajo}}}]{PAV2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Prelat}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Abdullah}},
+  \bibinfo {author} {\bibfnamefont {C.~I.}\ \bibnamefont {Velasco}}, \ and\
+  \bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont {{Garc\'{\i}a de
+  Abajo}}},\ }\bibfield  {title} {\enquote {\bibinfo {title} {Order-unity
+  free-electron coupling to guided optical modes in the multiphoton regime},}\
+  }\href {\doibase 10.1103/hs7j-cnf9} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys.\ Rev.\ B}\ } \bibinfo
+  {pages} {(in press)} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Thongrattanasiri}\ \emph {et~al.}(2012)\citenamefont
+  {Thongrattanasiri}, \citenamefont {Silveiro},\ and\ \citenamefont
+  {{Garc\'{\i}a de Abajo}}}]{paper194}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Thongrattanasiri}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Silveiro}}, \ and\ \bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont
+  {{Garc\'{\i}a de Abajo}}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Plasmons in electrostatically doped graphene},}\ }\href {\doibase
+  10.1063/1.4714688} {\bibfield  {journal} {\bibinfo  {journal} {Appl.\ Phys.\
+  Lett.}\ }\textbf {\bibinfo {volume} {100}},\ \bibinfo {pages} {201105}
+  (\bibinfo {year} {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Garc\'{\i}a de Abajo}}(2014)}]{paper235}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.~J.}\ \bibnamefont
+  {{Garc\'{\i}a de Abajo}}},\ }\bibfield  {title} {\enquote {\bibinfo {title}
+  {Graphene plasmonics: challenges and opportunities},}\ }\href {\doibase
+  10.1021/ph400147y} {\bibfield  {journal} {\bibinfo  {journal} {ACS\
+  Photonics}\ }\textbf {\bibinfo {volume} {1}},\ \bibinfo {pages} {135--152}
+  (\bibinfo {year} {2014})}\BibitemShut {NoStop}%
+\end{thebibliography}%
+
+\end{document}

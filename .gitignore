@@ -1,0 +1,56 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# local Python environment
+.venv/
+venv/
+
+# editors, OS, sync clients
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+.sync_*.db*
+.nextcloudsync.log
+
+# original working folders, kept locally only
+archive/
+
+# earlier version of the calculation (scripts, tables and figures), kept locally only
+*_wrong*
+
+# extra tables, panels and scripts that are not used for the figures of the paper, kept locally only
+/data/*_noradiation.txt
+/data/*_sum_pm.txt
+/figures/output/*_noradiation.*
+/figures/output/Fig2b.pdf
+/figures/output/Fig2b.png
+/figures/output/FigS2_log.*
+/figures/output/FigS5_vs_reference.*
+/figures/output/recomputed_data/
+/figures/output/final_figures/*.png
+/figures/output/final_figures/Fig1a.svg
+/figures/output/final_figures/Fig3_no_radiation_losses.*
+/simulations/rerun_option_A_resume.sh
+
+# regenerated outputs (figures/output/ is kept: it has the assembled figures in final_figures/)
+simulations/output/
+simulations/dc_potential/build/
+
+# LaTeX build products
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*Notes.bib
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+paper/paper.pdf
+paper/SI.pdf
+
+# check plots and large intermediate tables written by the higher-order generators
+simulations/higher_orders/*.png
+simulations/higher_orders/*.pdf
+simulations/higher_orders/fresnel_coeff_*_electron_line_*.txt
